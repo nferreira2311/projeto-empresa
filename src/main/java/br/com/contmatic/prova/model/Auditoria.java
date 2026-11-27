@@ -18,9 +18,7 @@ public class Auditoria {
 	
 	private String ipAlteracao;
 	
-	
-	
-	// GETTERS E SETTERS
+
 	
 	public String getUsuarioCriacao() {
 		return usuarioCriacao;
@@ -75,8 +73,6 @@ public class Auditoria {
 		this.ipAlteracao = ipAlteracao;
 	}
 
-
-	// EQUALS
 	
 	@Override
 	public boolean equals(Object obj) {
@@ -92,14 +88,12 @@ public class Auditoria {
 				&& Objects.equals(ipCriacao, outraAuditoria.ipCriacao) && Objects.equals(ipAlteracao, outraAuditoria.ipAlteracao);
 	}
 	
-	// HASHCODE
-	
+
 	@Override
 	public int hashCode() {
 		return Objects.hash(usuarioCriacao, usuarioAlteracao, dataHoraCriacao, dataHoraAlteracao, ipCriacao, ipAlteracao);
 	}
 	
-	// TOSTRING
 	
 	@Override
 	public String toString() {

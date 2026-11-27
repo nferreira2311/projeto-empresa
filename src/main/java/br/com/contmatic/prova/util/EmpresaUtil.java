@@ -11,8 +11,6 @@ public final class EmpresaUtil {
 	private EmpresaUtil() {
 		
 	}
-
-	// RAZÃO SOCIAL
 	
 	public static boolean isRazaoSocialValida(String razaoSocial) {
 	    return ValidacaoUtil.temTamanhoValido(razaoSocial,TAMANHO_RAZAO_SOCIAL_MINIMO,TAMANHO_RAZAO_SOCIAL_MAXIMO);
@@ -43,7 +41,6 @@ public final class EmpresaUtil {
 		return "";
 	}
 		
-	// CNPJ
 	
 	public static boolean isCnpjValido(String cnpj) {
 		return CnpjUtil.isCnpjValido(cnpj);

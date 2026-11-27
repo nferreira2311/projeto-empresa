@@ -1,8 +1,8 @@
 package br.com.contmatic.prova.constantes;
 
-public final class EmpresaConstantes {// final: impede que a classe seja herdada
+public final class EmpresaConstantes {
 	
-	private EmpresaConstantes() { // nao dá pra criar objetos dessa classe	
+	private EmpresaConstantes() { 
 
 	}
 	
@@ -20,6 +20,5 @@ public final class EmpresaConstantes {// final: impede que a classe seja herdada
 
     public static final String MENSAGEM_RAZAO_SOCIAL_TAMANHO_MAXIMO =
             "A razão social deve ter no máximo 100 caracteres!";
-    
 
 }

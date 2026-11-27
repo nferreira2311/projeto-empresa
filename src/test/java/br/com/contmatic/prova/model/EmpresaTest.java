@@ -22,8 +22,6 @@ public class EmpresaTest {
 	
 	@Test
 	public void deve_criar_uma_instancia_com_cnpj() {
-		// critério 1: conferir se a empresa foi instaciada (não é nula).
-		// critério 2: conferir se o cnpj passado no construtor foi definido no atributo cnpj.
 		String cnpj = "87034842000142";
 		Empresa empresa = new Empresa(cnpj); 
 		assertThat(nonNull(empresa), is(true)); 
@@ -32,10 +30,6 @@ public class EmpresaTest {
 	
 	@Test
 	public void deve_criar_uma_instancia_com_cnpj_e_razao_social() {
-		// critério 1: conferir se a empresa foi instaciada (não é nula).
-		// critério 2: conferir se o cnpj passado no construtor foi definido no atributo cnpj.
-		// critério 3: conferir se a razao social passada no construtor foi definido no atributo razao social.
-		
 		String cnpj = "87034842000142";
 		String razaoSocial = "Padaria Pão Bom";
 		Empresa empresa= new Empresa(cnpj, razaoSocial);
@@ -73,24 +67,21 @@ public class EmpresaTest {
 	}
 
 	@Test
-	public void deve_definir_lista_de_contatos() { // verifica se o setter realmente atribui a lista recebida à empresa
+	public void deve_definir_lista_de_contatos() { 
 		Empresa empresa = new Empresa();
 		List<Contato> contatos = new ArrayList<>();
-		
 		Contato contato = new Contato();
 		contatos.add(contato);
-		
 		empresa.setContatos(contatos);
 		assertThat(empresa.getContatos().size(), is(1));
 	}
 	
 	@Test
-	public void deve_definir_lista_de_contatos_vazia() { // verifica se o setter realmente atribui a lista recebida à empresa
+	public void deve_definir_lista_de_contatos_vazia() { 
 		Empresa empresa = new Empresa();
 		List<Contato> contatos = new ArrayList<>();
-		
 		empresa.setContatos(contatos);
-		assertThat(empresa.getContatos().isEmpty(), is(true)); // Empty: verifica se a lista ta vazia
+		assertThat(empresa.getContatos().isEmpty(), is(true)); 
 	}
 
 	@Test
@@ -102,7 +93,7 @@ public class EmpresaTest {
 	}
 	
 	@Test
-	public void deve_armazenar_nome_fantasia() { // verificando se o getter e o setter estão funcionando
+	public void deve_armazenar_nome_fantasia() { 
 		Empresa empresa = new Empresa();
 		empresa.setNomeFantasia("Padaria Pão Bom");
 		assertThat(empresa.getNomeFantasia(), is("Padaria Pão Bom"));
@@ -111,7 +102,6 @@ public class EmpresaTest {
 	@Test
 	public void deve_armazenar_data_abertura() {
 		Empresa empresa = new Empresa();
-		
 		LocalDate data = LocalDate.of(2026, 11, 3);
 		empresa.setDataAbertura(data);
 		assertThat(empresa.getDataAbertura(), is(data));
@@ -120,7 +110,6 @@ public class EmpresaTest {
 	@Test
 	public void deve_armazenar_capital_social() {
 		Empresa empresa = new Empresa();
-		
 		BigDecimal capital = new BigDecimal("50000.00");
 		empresa.setCapitalSocial(capital);
 		assertThat(empresa.getCapitalSocial(), is(capital));	
@@ -172,7 +161,7 @@ public class EmpresaTest {
 	    Empresa empresa = new Empresa("11222333000181", "Padaria Pão Bom");
 
 	    empresa.setNomeFantasia("Pão Bom");
-	    empresa.setDataAbertura(LocalDate.of(2020, 5, 10));
+	    empresa.setDataAbertura(LocalDate.of(2026, 11, 3));
 	    empresa.setCapitalSocial(new BigDecimal("50000.00"));
 	    empresa.setAtiva(true);
 	    empresa.setAuditoria(new Auditoria());
@@ -182,7 +171,7 @@ public class EmpresaTest {
 	    assertThat(resultado, containsString("11222333000181"));
 	    assertThat(resultado, containsString("Padaria Pão Bom"));
 	    assertThat(resultado, containsString("Pão Bom"));
-	    assertThat(resultado, containsString("2020-05-10"));
+	    assertThat(resultado, containsString("2026-11-3"));
 	    assertThat(resultado, containsString("50000.00"));
 	    assertThat(resultado, containsString("true"));
 	    assertThat(resultado, containsString("Contatos:"));

@@ -22,8 +22,6 @@ import static br.com.contmatic.prova.util.EnderecoUtil.getMensagemValidacaoEstad
 import org.junit.jupiter.api.Test;
 
 public class EnderecoUtilTest {
-
-	// CEP 
 	
 	@Test
 	public void deve_retornar_true_quando_cep_tiver_oito_digitos() {
@@ -61,7 +59,6 @@ public class EnderecoUtilTest {
 	    assertThat(resultado, is(false));
 	}
 	
-	// LOGRADOURO
 	
 	@Test
 	public void deve_retornar_true_quando_logradouro_estiver_no_tamanho_maximo() {
@@ -95,8 +92,7 @@ public class EnderecoUtilTest {
 	    boolean resultado = isLogradouroValido("   ");
 	    assertThat(resultado, is(false));
 	}
-	
-	// NÚMERO
+
 
 	@Test
 	public void deve_retornar_true_quando_numero_for_maior_que_zero() {
@@ -122,7 +118,6 @@ public class EnderecoUtilTest {
 	    assertThat(resultado, is(false));
 	}
 
-	// COMPLEMENTO
 	
 	@Test
 	public void deve_retornar_true_quando_complemento_for_null() {
@@ -155,8 +150,7 @@ public class EnderecoUtilTest {
 	    boolean resultado = isComplementoValido(complemento);
 	    assertThat(resultado, is(false));
 	}
-	
-	// BAIRRO
+
 	
 	@Test
 	public void deve_retornar_true_quando_bairro_estiver_no_tamanho_maximo() {
@@ -189,8 +183,7 @@ public class EnderecoUtilTest {
 	    boolean resultado = isBairroValido("   ");
 	    assertThat(resultado, is(false));
 	}
-	
-	// CIDADE
+
 	
 	@Test
 	public void deve_retornar_true_quando_cidade_estiver_no_tamanho_maximo() {
@@ -224,8 +217,7 @@ public class EnderecoUtilTest {
 	    boolean resultado = isCidadeValida("   ");
 	    assertThat(resultado, is(false));
 	}
-	
-	// ESTADO
+
 	
 	@Test
 	public void deve_retornar_true_quando_estado_for_sigla_valida() {
@@ -268,8 +260,7 @@ public class EnderecoUtilTest {
 	    boolean resultado = isEstadoValido("XX");
 	    assertThat(resultado, is(false));
 	}
-	
-	// MENSAGEM CEP
+
 	
 	@Test
 	public void deve_retornar_mensagem_obrigatoria_quando_cep_for_null() {
@@ -294,8 +285,7 @@ public class EnderecoUtilTest {
 	    String resultado = getMensagemValidacaoCep("06454-000");
 	    assertThat(resultado, is(""));
 	}
-	
-	// MENSAGEM LOGRADOURO
+
 	
 	@Test
 	public void deve_retornar_mensagem_obrigatoria_quando_logradouro_for_null() {
@@ -321,8 +311,7 @@ public class EnderecoUtilTest {
 	    String resultado = getMensagemValidacaoLogradouro("Rua das Flores");
 	    assertThat(resultado, is(""));
 	}
-	
-	// MENSAGEM NÚMERO
+
 	
 	@Test
 	public void deve_retornar_mensagem_obrigatoria_quando_numero_for_null() {
@@ -341,8 +330,7 @@ public class EnderecoUtilTest {
 	    String resultado = getMensagemValidacaoNumero(10);
 	    assertThat(resultado, is(""));
 	}
-	
-	// COMPLEMENTO MENSAGEM
+
 	
 	@Test
 	public void deve_retornar_mensagem_vazia_quando_complemento_for_null() {
@@ -362,8 +350,7 @@ public class EnderecoUtilTest {
 	    String resultado = getMensagemValidacaoComplemento(complemento);
 	    assertThat(resultado, is("O complemento deve ter no máximo 50 caracteres!"));
 	}
-	
-	// BAIRRO MENSAGEM
+
 	
 	@Test
 	public void deve_retornar_mensagem_obrigatoria_quando_bairro_for_null() {
@@ -389,8 +376,7 @@ public class EnderecoUtilTest {
 	    String resultado = getMensagemValidacaoBairro("Paulista");
 	    assertThat(resultado, is(""));
 	}
-	
-	// CIDADE MENSAGEM
+
 	
 	@Test
 	public void deve_retornar_mensagem_obrigatoria_quando_cidade_for_null() {
@@ -416,8 +402,7 @@ public class EnderecoUtilTest {
 	    String resultado = getMensagemValidacaoCidade("São Paulo");
 	    assertThat(resultado, is(""));
 	}
-	
-	// ESTADO MENSAGEM
+
 	
 	@Test
 	public void deve_retornar_mensagem_obrigatoria_quando_estado_for_null() {

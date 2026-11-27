@@ -30,8 +30,6 @@ public final class EnderecoUtil {
 	private EnderecoUtil() {
 
 	}
-
-	// CEP
 	
 	public static boolean isCepValido(String cep) {
 		if (ValidacaoUtil.isTextoInformado(cep) == false) {
@@ -53,8 +51,6 @@ public final class EnderecoUtil {
 		}
 		return ""; 
 	}
-
-	// LOGRADOURO
 	
 	public static boolean isLogradouroValido(String logradouro) {
 		if (ValidacaoUtil.isTextoInformado(logradouro) == false) {
@@ -74,8 +70,6 @@ public final class EnderecoUtil {
 	}
 	
 	
-	// NÚMERO
-	
 	public static boolean isNumeroValido(Integer numero) {
 		return numero != null && numero >= NUMERO_MINIMO;
 	}
@@ -89,8 +83,7 @@ public final class EnderecoUtil {
 		}
 		return "";
 	}
-
-	// COMPLEMENTO
+	
 	
 	public static boolean isComplementoValido(String complemento) {
 		if (ValidacaoUtil.isTextoInformado(complemento) == false) {
@@ -106,7 +99,6 @@ public final class EnderecoUtil {
 		return "";
 	}
 
-	// BAIRRO
 	
 	public static boolean isBairroValido(String bairro) {
 		if (ValidacaoUtil.isTextoInformado(bairro) == false) {
@@ -124,9 +116,7 @@ public final class EnderecoUtil {
 		}
 		return "";
 	}
-	
-	
-	// CIDADE
+
 	
 	public static boolean isCidadeValida(String cidade) {
 		if (ValidacaoUtil.isTextoInformado(cidade) == false) {
@@ -144,9 +134,7 @@ public final class EnderecoUtil {
 		}
 		return "";
 	}
-	
-	
-	// ESTADO
+
 	
 	public static boolean isEstadoValido(String estado) {
 		if (ValidacaoUtil.isTextoInformado(estado) == false) {

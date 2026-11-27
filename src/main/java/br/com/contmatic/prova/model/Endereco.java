@@ -4,11 +4,10 @@ import java.util.Objects;
 
 public class Endereco {
 
-	// ATRIBUTOS 
 	
 	private String logradouro;
 	
-	private Integer numero; // permite representar um valor nulo (int não).
+	private Integer numero; 
 	
 	private String complemento;
 	
@@ -22,8 +21,7 @@ public class Endereco {
 	
 	private Auditoria auditoria;
 	
-	
-	// GETTERS e SETTERS
+
 	
 	public String getLogradouro() {
 		return logradouro;
@@ -89,7 +87,6 @@ public class Endereco {
 	}
 	
 
-	// EQUALS
 	
 	@Override
 	public boolean equals(Object obj) {
@@ -104,15 +101,13 @@ public class Endereco {
 		return Objects.equals(cep, outroEndereco.cep) && Objects.equals(numero, outroEndereco.numero) &&
 				Objects.equals(logradouro, outroEndereco.logradouro);
 	}
-	
-	// HASHCODE
+
 	
 	@Override
 	public int hashCode() {
 		return Objects.hash(cep, numero, logradouro);
 	}
-	
-	// TOSTRING
+
 	
 	@Override
 	public String toString() {

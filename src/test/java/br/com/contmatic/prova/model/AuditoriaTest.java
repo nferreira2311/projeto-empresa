@@ -14,18 +14,17 @@ import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.Disabled;
 import static org.hamcrest.Matchers.nullValue;
 
-
 public class AuditoriaTest {
 
 	@Test
-	@Timeout(value = 5, unit = TimeUnit.SECONDS) // o teste terá até 5 segundos para terminar
+	@Timeout(value = 5, unit = TimeUnit.SECONDS) 
 	public void deve_criar_uma_instancia_com_construtor_vazio() {
 	    Auditoria auditoria = new Auditoria();
 	    assertThat(auditoria, is(notNullValue()));
 	}
 	
 	@Test
-	@Disabled("Teste reservado para execução futura.") // aparecerá como desabilitado e não como falha
+	@Disabled("Teste reservado para execução futura.") 
 	public void deve_armazenar_usuario_criacao_nulo() {
 	    Auditoria auditoria = new Auditoria();
 	    auditoria.setUsuarioCriacao(null);

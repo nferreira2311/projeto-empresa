@@ -25,20 +25,20 @@ public class Empresa {
 	private Auditoria auditoria; 
 	
 	
-	public Empresa() { // construtor vazio
+	public Empresa() { 
 		
 	}
 	
-	public Empresa(String cnpj) { // construtor recebendo cnpj
+	public Empresa(String cnpj) { 
 		this.cnpj = cnpj;
 	}
 	
-	public Empresa(String cnpj, String razaoSocial) { // construtor recebendo cnpj e razao social
+	public Empresa(String cnpj, String razaoSocial) { 
 		this.cnpj = cnpj;
 		this.razaoSocial = razaoSocial;
 	}
 	
-	// GETTERS e SETTERS
+
 	
 	public String getCnpj() {
 		return cnpj;
@@ -123,6 +123,7 @@ public class Empresa {
 		return Objects.hash(cnpj);
 	}
 	
+	
 	@Override
 	public String toString() {
 		
@@ -141,8 +142,5 @@ public class Empresa {
 				
 		return builder.toString();
 	}
-	
-	
-	
 
 }

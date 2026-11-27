@@ -18,14 +18,14 @@ public final class ValidacaoUtil {
 	}
 
 	public static boolean isNumeroPositivo(Integer numero) {
-	    return numero != null && numero > 0; // nao aceita zero
+	    return numero != null && numero > 0; 
 	}
 	
 	public static boolean isNumeroNaoNegativo(BigDecimal numero) {
 		return numero != null && numero.signum() >= 0;
 	}
 	public static boolean isNumeroNaoNegativo(Integer numero) {
-		return numero != null && numero >= 0; // aceita zero
+		return numero != null && numero >= 0; // 
 	}
 
 	public static boolean isDataInformada(LocalDate data) {
@@ -37,13 +37,7 @@ public final class ValidacaoUtil {
 	}
 	
 	public static boolean temTamanhoValido(String texto, int tamanhoMinimo, int tamanhoMaximo) {
-	    return isTextoInformado(texto) && texto.length() >= tamanhoMinimo
-	    		                                            && texto.length() <= tamanhoMaximo;
+	    return isTextoInformado(texto) && texto.length() >= tamanhoMinimo && texto.length() <= tamanhoMaximo;
 	}
 
-	
-	
-	
-	
-	
 }

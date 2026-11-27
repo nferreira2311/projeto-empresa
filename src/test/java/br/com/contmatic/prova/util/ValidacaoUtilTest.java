@@ -83,7 +83,6 @@ public class ValidacaoUtilTest {
 	@Test
 	public void deve_retornar_true_para_data_informada() {
 	    LocalDate data = LocalDate.of(2026, 11, 27);
-
 	    assertThat(ValidacaoUtil.isDataInformada(data), is(true));
 	}
 

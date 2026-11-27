@@ -4,7 +4,7 @@ import java.util.Objects;
 
 public class Contato {
 
-	// Atributos
+
 	
 	private String nome;
 	
@@ -16,7 +16,7 @@ public class Contato {
 	
 	private Auditoria auditoria;
 	
-	//GETTERS e SETTERS
+
 	
 	public String getNome() {
 		return nome;
@@ -58,6 +58,7 @@ public class Contato {
 		this.auditoria = auditoria;
 	}
 	
+	
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj ) {
@@ -71,10 +72,12 @@ public class Contato {
 		        
 	} 
 	
+	
 	@Override
 	public int hashCode() {
 		return Objects.hash(email);
 	}
+	
 	
 	@Override
 	public String toString() {
