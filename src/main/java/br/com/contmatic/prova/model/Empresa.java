@@ -27,8 +27,6 @@ public class Empresa extends Auditoria {
 	
 	private List<Contato> contatos;
 	
-	// TODO auditoria nao é campo, é extensão
-	// TODO estudar sobre orientação a objetos
 	
 	public Empresa() { 
 
@@ -42,11 +40,6 @@ public class Empresa extends Auditoria {
 		this.cnpj = cnpj;
 		this.razaoSocial = razaoSocial;
 	}
-	
-    // TODO Ctrl + shift + M > import static
-	// TODO Validações pra todos os campos
-	// TODO colocar em constantes
-	// TODO 
 	
 	public String getCnpj() {
 		return cnpj;
