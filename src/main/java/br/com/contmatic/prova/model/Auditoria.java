@@ -3,7 +3,9 @@ package br.com.contmatic.prova.model;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-public class Auditoria {
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+
+public abstract class Auditoria {
 
 	
 	private String usuarioCriacao;
@@ -25,6 +27,8 @@ public class Auditoria {
 	}
 	
 	public void setUsuarioCriacao(String usuarioCriacao) {
+		isNotNull(usuarioCriacao, "usuarioCriacao");
+		isNotBlank(usuarioCriacao, "usuarioCriacao");
 		this.usuarioCriacao = usuarioCriacao;
 	}
 	
@@ -43,6 +47,7 @@ public class Auditoria {
 	}
 	
 	public void setDataHoraCriacao(LocalDateTime dataHoraCriacao) {
+		isNotNull(dataHoraCriacao, "dataHoraCriacao");
 		this.dataHoraCriacao = dataHoraCriacao;
 	}
 	
@@ -61,6 +66,8 @@ public class Auditoria {
 	}
 	
 	public void setIpCriacao(String ipCriacao) {
+		isNotNull(ipCriacao, "ipCriacao");
+		isNotBlank(ipCriacao, "ipCriacao");
 		this.ipCriacao = ipCriacao;
 	}
 	

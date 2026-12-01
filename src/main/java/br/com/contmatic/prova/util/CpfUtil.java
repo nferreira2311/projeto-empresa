@@ -1,6 +1,7 @@
 package br.com.contmatic.prova.util;
 
 import static br.com.contmatic.prova.constantes.CpfConstantes.*;
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 
 
 public final class CpfUtil {
@@ -9,33 +10,34 @@ public final class CpfUtil {
 
 	}
 
-	public static boolean isCpfValido(String cpf) {
-		if (cpfNaoInformado(cpf)) {
-		    return false;
+	public static void validateCpf(String cpf) {
+		isNotNull(cpf, "cpf");
+		isNotBlank(cpf, "cpf");
+		if (!hasValidFormat(cpf)) {
+		    throw new IllegalArgumentException(MENSAGEM_CPF_INVALIDO);
 		}
-		if (temFormatoValido(cpf) == false) {
-		    return false;
+		String cpfLimpo = removeFormatting(cpf);
+		if (hasAllIdenticalDigits(cpfLimpo)) {
+			throw new IllegalArgumentException(MENSAGEM_CPF_INVALIDO);
 		}
-		String cpfLimpo = removerFormatacao(cpf);
-		if (possuiTodosOsDigitosIguais(cpfLimpo)) {
-			return false;
+		if (!firstDigitMatches(cpfLimpo)) {
+			throw new IllegalArgumentException(MENSAGEM_CPF_INVALIDO);
 		}
-		if (primeiroDigitoConfere(cpfLimpo) == false) {
-			return false;
+		if (!secondDigitMatches(cpfLimpo)) {
+			throw new IllegalArgumentException(MENSAGEM_CPF_INVALIDO);
 		}
-		return segundoDigitoConfere(cpfLimpo);
 	}
 	
-	private static boolean possuiTodosOsDigitosIguais(String cpf) {
+	private static boolean hasAllIdenticalDigits(String cpf) {
 		return cpf.matches(FORMATO_DIGITOS_IGUAIS);
 	}
 	
-	private static String removerFormatacao(String cpf) {
+	private static String removeFormatting(String cpf) {
 		return cpf.replaceAll(FORMATO_CARACTERES_NAO_NUMERICOS, "");
 	}
 	
-	private static int calcularPrimeiroDigito(String cpf) {
-	    return calcularDigitoVerificador(cpf, PESO_INICIAL_PRIMEIRO_DIGITO);
+	private static int calculateFirstDigit(String cpf) {
+	    return calculateVerificationDigit(cpf, PESO_INICIAL_PRIMEIRO_DIGITO);
 	}
 	
 	private static int calcularSomaPonderada(String cpf, int pesoInicial) {
@@ -49,24 +51,24 @@ public final class CpfUtil {
 		return soma;
 	}
 	
-	private static int calcularSegundoDigito(String cpf) {
-	    return calcularDigitoVerificador(cpf, PESO_INICIAL_SEGUNDO_DIGITO);
+	private static int calculateSecondDigit(String cpf) {
+	    return calculateVerificationDigit(cpf, PESO_INICIAL_SEGUNDO_DIGITO);
 	}
 	
-	private static boolean primeiroDigitoConfere(String cpf) {
+	private static boolean firstDigitMatches(String cpf) {
 		int quantidadeDigitosBase = QUANTIDADE_DIGITOS_BASE_CPF;
 		String cpfBase = cpf.substring(INDICE_INICIAL, quantidadeDigitosBase);
-		int primeiroDigitoCalculado = calcularPrimeiroDigito(cpfBase);
+		int primeiroDigitoCalculado = calculateFirstDigit(cpfBase);
 		
 		int primeiroDigitoInformado = Character.getNumericValue(cpf.charAt(quantidadeDigitosBase));
 	    return primeiroDigitoCalculado == primeiroDigitoInformado;
 	}
 	
-	private static boolean segundoDigitoConfere(String cpf) {
+	private static boolean secondDigitMatches(String cpf) {
 	    int quantidadeDigitosBase = QUANTIDADE_DIGITOS_ANTES_SEGUNDO_VERIFICADOR;
 	    String cpfBase = cpf.substring(INDICE_INICIAL, quantidadeDigitosBase);
 
-	    int segundoDigitoCalculado = calcularSegundoDigito(cpfBase);
+	    int segundoDigitoCalculado = calculateSecondDigit(cpfBase);
 
 	    int segundoDigitoInformado = Character.getNumericValue(
 	            cpf.charAt(quantidadeDigitosBase));
@@ -74,7 +76,7 @@ public final class CpfUtil {
 	    return segundoDigitoCalculado == segundoDigitoInformado;
 	}
 	
-	private static int calcularDigitoVerificador(String cpf, int pesoInicial) {
+	private static int calculateVerificationDigit(String cpf, int pesoInicial) {
 	    int soma = calcularSomaPonderada(cpf, pesoInicial);
 	    int resto = soma % DIVISOR_DIGITO_VERIFICADOR;
 
@@ -85,22 +87,8 @@ public final class CpfUtil {
 	    return DIVISOR_DIGITO_VERIFICADOR - resto;
 	}
 	
-	private static boolean temFormatoValido(String cpf) {
+	private static boolean hasValidFormat(String cpf) {
 	    return cpf.matches(FORMATO_CPF);
-	}
-
-	public static String getMensagemValidacaoCpf(String cpf) {
-		if (cpfNaoInformado(cpf)) {
-	        return MENSAGEM_CPF_OBRIGATORIO;
-	    }
-		if (isCpfValido(cpf) == false) {
-			return MENSAGEM_CPF_INVALIDO;
-		}
-		return "";
-	}
-	
-	private static boolean cpfNaoInformado(String cpf) {
-		return ValidacaoUtil.isTextoInformado(cpf) == false;
 	}
 
 }

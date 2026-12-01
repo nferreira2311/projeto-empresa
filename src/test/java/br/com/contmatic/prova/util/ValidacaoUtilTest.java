@@ -1,182 +1,110 @@
 package br.com.contmatic.prova.util;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.is;
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
 
 public class ValidacaoUtilTest {
-
+	
+	
 	@Test
-	public void deve_retornar_true_para_big_decimal_positivo() {
-	    BigDecimal numero = new BigDecimal("10.50");
-	    assertThat(ValidacaoUtil.isNumeroPositivo(numero), is(true));
-	}
-
-	@Test
-	public void deve_retornar_true_para_big_decimal_zero() {
-	    BigDecimal numero = BigDecimal.ZERO;
-	    assertThat(ValidacaoUtil.isNumeroPositivo(numero), is(false));
-	}
-
-	@Test
-	public void deve_retornar_true_para_big_decimal_negativo() {
-	    BigDecimal numero = new BigDecimal("-10.50");
-	    assertThat(ValidacaoUtil.isNumeroPositivo(numero), is(false));
-	}
-
-	@Test
-	public void deve_retornar_true_para_big_decimal_nulo() {
-	    assertThat(ValidacaoUtil.isNumeroPositivo((BigDecimal)null), is(false));
+	void nao_deve_lancar_excecao_quando_objeto_nao_for_nulo() {
+	    assertDoesNotThrow(() -> isNotNull("Contmatic", "nome"));
 	}
 	
 	@Test
-	public void deve_retornar_true_para_integer_positivo() {
-	    Integer numero = 10;
-	    assertThat(ValidacaoUtil.isNumeroPositivo(numero), is(true));
-	}
-
-	@Test
-	public void deve_retornar_false_para_integer_zero() {
-	    Integer numero = 0;
-	    assertThat(ValidacaoUtil.isNumeroPositivo(numero), is(false));
-	}
-
-	@Test
-	public void deve_retornar_false_para_integer_negativo() {
-	    Integer numero = -10;
-	    assertThat(ValidacaoUtil.isNumeroPositivo(numero), is(false));
-	}
-
-	@Test
-	public void deve_retornar_false_para_integer_nulo() {
-	    assertThat(ValidacaoUtil.isNumeroPositivo((Integer) null), is(false));
+	void deve_lancar_excecao_quando_objeto_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> isNotNull(null, "nome"));
 	}
 	
 	@Test
-	public void deve_retornar_true_para_big_decimal_nao_negativo() {
-	    BigDecimal numero = new BigDecimal("10.50");
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo(numero), is(true));
-	}
-
-	@Test
-	public void nao_deve_retornar_false_para_big_decimal_zero() {
-	    BigDecimal numero = BigDecimal.ZERO;
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo(numero), is(true));
-	}
-
-	@Test
-	public void nao_deve_retornar_true_para_big_decimal_negativo() {
-	    BigDecimal numero = new BigDecimal("-10.50");
-
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo(numero), is(false));
-	}
-
-	@Test
-	public void nao_deve_retornar_true_para_big_decimal_nulo() {
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo((BigDecimal) null), is(false));
+	void nao_deve_lancar_excecao_quando_texto_nao_for_vazio() {
+	    assertDoesNotThrow(() -> isNotBlank("Contmatic", "nome"));
 	}
 	
 	@Test
-	public void deve_retornar_true_para_data_informada() {
-	    LocalDate data = LocalDate.of(2026, 11, 27);
-	    assertThat(ValidacaoUtil.isDataInformada(data), is(true));
-	}
-
-	@Test
-	public void deve_retornar_false_para_data_nula() {
-	    assertThat(ValidacaoUtil.isDataInformada(null), is(false));
-	}
-
-	@Test
-	public void deve_retornar_true_para_boolean_true() {
-	    assertThat(ValidacaoUtil.isBooleanInformado(true), is(true));
-	}
-
-	@Test
-	public void deve_retornar_true_para_boolean_false() {
-	    assertThat(ValidacaoUtil.isBooleanInformado(false), is(true));
-	}
-
-	@Test
-	public void deve_retornar_false_para_boolean_nulo() {
-	    assertThat(ValidacaoUtil.isBooleanInformado(null), is(false));
+	void deve_lancar_excecao_quando_texto_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> isNotBlank("   ", "nome"));
 	}
 	
 	@Test
-	public void deve_retornar_true_para_integer_nao_negativo() {
-	    Integer numero = 10;
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo(numero), is(true));
-	}
-
-	@Test
-	public void deve_retornar_true_para_integer_zero_nao_negativo() {
-	    Integer numero = 0;
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo(numero), is(true));
-	}
-
-	@Test
-	public void deve_retornar_false_para_integer_negativo_nao_negativo() {
-	    Integer numero = -10;
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo(numero), is(false));
-	}
-
-	@Test
-	public void deve_retornar_false_para_integer_nulo_nao_negativo() {
-	    assertThat(ValidacaoUtil.isNumeroNaoNegativo((Integer) null), is(false));
+	void nao_deve_lancar_excecao_quando_big_decimal_for_positivo() {
+	    assertDoesNotThrow(() -> isPositive(new BigDecimal("10.50"), "capitalSocial"));
 	}
 	
 	@Test
-	public void deve_retornar_true_para_texto_informado() {
-	    assertThat(ValidacaoUtil.isTextoInformado("Contmatic"), is(true));
-	}
-
-	@Test
-	public void deve_retornar_false_para_texto_nulo() {
-	    assertThat(ValidacaoUtil.isTextoInformado(null), is(false));
-	}
-
-	@Test
-	public void deve_retornar_false_para_texto_vazio() {
-	    assertThat(ValidacaoUtil.isTextoInformado(""), is(false));
-	}
-
-	@Test
-	public void deve_retornar_false_para_texto_com_espacos() {
-	    assertThat(ValidacaoUtil.isTextoInformado("   "), is(false));
+	void deve_lancar_excecao_quando_big_decimal_for_zero() {
+	    assertThrows(IllegalArgumentException.class, () -> isPositive(BigDecimal.ZERO, "capitalSocial"));
 	}
 	
 	@Test
-	public void deve_retornar_true_para_texto_no_tamanho_minimo() {
-	    assertThat(ValidacaoUtil.temTamanhoValido("AB", 2, 10), is(true));
+	void nao_deve_lancar_excecao_quando_integer_for_positivo() {
+	    assertDoesNotThrow(() -> isPositive(10, "numero"));
 	}
-
+	
 	@Test
-	public void deve_retornar_true_para_texto_no_tamanho_maximo() {
-	    assertThat(ValidacaoUtil.temTamanhoValido("ABCDEFGHIJ", 2, 10), is(true));
+	void deve_lancar_excecao_quando_integer_for_zero() {
+	    assertThrows(IllegalArgumentException.class, () -> isPositive(0, "numero"));
 	}
-
+	
 	@Test
-	public void deve_retornar_true_para_texto_dentro_do_intervalo() {
-	    assertThat(ValidacaoUtil.temTamanhoValido("CONT", 2, 10), is(true));
+	void nao_deve_lancar_excecao_quando_big_decimal_for_zero() {
+	    assertDoesNotThrow(() -> isNonNegative(BigDecimal.ZERO, "capitalSocial"));
 	}
-
+	
 	@Test
-	public void deve_retornar_false_para_texto_abaixo_do_minimo() {
-	    assertThat(ValidacaoUtil.temTamanhoValido("A", 2, 10), is(false));
+	void deve_lancar_excecao_quando_big_decimal_for_negativo() {
+	    assertThrows(IllegalArgumentException.class, () -> isNonNegative(new BigDecimal("-10.50"), "capitalSocial"));
 	}
-
+	
 	@Test
-	public void deve_retornar_false_para_texto_acima_do_maximo() {
-	    assertThat(ValidacaoUtil.temTamanhoValido("ABCDEFGHIJK", 2, 10), is(false));
+	void nao_deve_lancar_excecao_quando_integer_for_zero() {
+	    assertDoesNotThrow(() -> isNonNegative(0, "numero"));
 	}
-
+	
 	@Test
-	public void nao_deve_retornar_true_para_texto_nulo() {
-	    assertThat(ValidacaoUtil.temTamanhoValido(null, 2, 10), is(false));
+	void deve_lancar_excecao_quando_integer_for_negativo() {
+	    assertThrows(IllegalArgumentException.class, () -> isNonNegative(-1, "numero"));
+	}
+	
+	@Test
+	void nao_deve_lancar_excecao_quando_texto_tiver_tamanho_valido() {
+	    assertDoesNotThrow(() -> hasValidLength("Contmatic", 2, 100, "nome"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_texto_for_menor_que_tamanho_minimo() {
+	    assertThrows(IllegalArgumentException.class, () -> hasValidLength("A", 2, 100, "nome"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_texto_for_maior_que_tamanho_maximo() {
+	    assertThrows(IllegalArgumentException.class, () -> hasValidLength("Contmatic", 2, 5, "nome"));
+	}
+	
+	@Test
+	void nao_deve_lancar_excecao_quando_texto_for_nulo() {
+	    assertDoesNotThrow(() -> hasValidLength(null, 2, 100, "nome"));
+	}
+	
+	@Test
+	void nao_deve_lancar_excecao_quando_texto_corresponder_a_regex() {
+	    assertDoesNotThrow(() -> isRegexValid("12345", "\\d{5}", "cep"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_texto_nao_corresponder_a_regex() {
+	    assertThrows(IllegalArgumentException.class, () -> isRegexValid("1234A", "\\d{5}", "cep"));
+	}
+	
+	@Test
+	void nao_deve_lancar_excecao_quando_texto_for_nulo_na_validacao_regex() {
+	    assertDoesNotThrow(() -> isRegexValid(null, "\\d{5}", "cep"));
 	}
 
 }

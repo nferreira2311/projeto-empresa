@@ -10,89 +10,81 @@ import static org.hamcrest.Matchers.containsString;
 public class EnderecoTest {
 	
 	@Test
-	public void deve_criar_uma_instancia_com_construtor_vazio() {
+	void deve_criar_uma_instancia_com_construtor_vazio() {
 	    Endereco endereco = new Endereco();
 	    assertThat(endereco, is(notNullValue()));
 	}
 	
 	@Test
-	public void deve_armazenar_logradouro() {
+	void deve_armazenar_logradouro() {
 	    Endereco endereco = new Endereco();
 	    endereco.setLogradouro("Avenida Ferreira");
 	    assertThat(endereco.getLogradouro(), is("Avenida Ferreira"));
 	}
 	
 	@Test
-	public void deve_armazenar_numero() {
+	void deve_armazenar_numero() {
 	    Endereco endereco = new Endereco();
 	    endereco.setNumero(1);
 	    assertThat(endereco.getNumero(), is(1));
 	}
 	
 	@Test
-	public void deve_armazenar_complemento() {
+	void deve_armazenar_complemento() {
 	    Endereco endereco = new Endereco();
 	    endereco.setComplemento("Bloco 1");
 	    assertThat(endereco.getComplemento(), is("Bloco 1"));
 	}
 	
 	@Test
-	public void deve_armazenar_bairro() {
+	void deve_armazenar_bairro() {
 	    Endereco endereco = new Endereco();
 	    endereco.setBairro("Paulista");
 	    assertThat(endereco.getBairro(), is("Paulista"));
 	}
 	
 	@Test
-	public void deve_armazenar_cidade() {
+	void deve_armazenar_cidade() {
 	    Endereco endereco = new Endereco();
 	    endereco.setCidade("São Paulo");
 	    assertThat(endereco.getCidade(), is("São Paulo"));
 	}
 	
 	@Test
-	public void deve_armazenar_estado() {
+	void deve_armazenar_estado() {
 	    Endereco endereco = new Endereco();
 	    endereco.setEstado("SP");
 	    assertThat(endereco.getEstado(), is("SP"));
 	}
 	
 	@Test
-	public void deve_armazenar_cep() {
+	void deve_armazenar_cep() {
 	    Endereco endereco = new Endereco();
 	    endereco.setCep("06454-000");
 	    assertThat(endereco.getCep(), is("06454-000"));
 	}
-
-	@Test
-	public void deve_armazenar_auditoria() {
-	    Endereco endereco = new Endereco();
-	    Auditoria auditoria = new Auditoria();
-	    endereco.setAuditoria(auditoria);
-	    assertThat(endereco.getAuditoria(), is(auditoria));
-	}
 	
 	@Test
-	public void deve_retornar_true_quando_comparar_o_mesmo_objeto() {
+	void deve_retornar_true_quando_comparar_o_mesmo_objeto() {
 	    Endereco endereco = new Endereco();
 	    assertThat(endereco.equals(endereco), is(true));
 	}
 
 	@Test
-	public void deve_retornar_false_quando_comparar_com_null() {
+	void deve_retornar_false_quando_comparar_com_null() {
 	    Endereco endereco = new Endereco();
 	    assertThat(endereco.equals(null), is(false));
 	}
 
 	@Test
-	public void deve_retornar_false_quando_comparar_com_objeto_de_outro_tipo() {
+	void deve_retornar_false_quando_comparar_com_objeto_de_outro_tipo() {
 	    Endereco endereco = new Endereco();
 	    Object outroObjeto = "Endereco";
 	    assertThat(endereco.equals(outroObjeto), is(false));
 	}
 	
 	@Test
-	public void deve_retornar_true_quando_enderecos_possuirem_os_mesmos_dados() {
+	void deve_retornar_true_quando_enderecos_possuirem_os_mesmos_dados() {
 	    Endereco endereco1 = new Endereco();
 	    endereco1.setCep("06454-000");
 	    endereco1.setNumero(150);
@@ -107,7 +99,7 @@ public class EnderecoTest {
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_enderecos_possuirem_ceps_diferentes() {
+	void deve_retornar_false_quando_enderecos_possuirem_ceps_diferentes() {
 	    Endereco endereco1 = new Endereco();
 	    endereco1.setCep("06454-000");
 
@@ -119,7 +111,7 @@ public class EnderecoTest {
 	
 	
 	@Test
-	public void deve_retornar_mesmo_hash_code_para_enderecos_iguais() {
+	void deve_retornar_mesmo_hash_code_para_enderecos_iguais() {
 	    Endereco endereco1 = new Endereco();
 	    endereco1.setCep("06454-000");
 	    endereco1.setNumero(150);
@@ -134,7 +126,7 @@ public class EnderecoTest {
 	}
 	
 	@Test
-	public void deve_conter_atributos_no_to_string() {
+	void deve_conter_atributos_no_to_string() {
 	    Endereco endereco = new Endereco();
 	    endereco.setLogradouro("Avenida Ferreira");
 	    endereco.setNumero(1);
@@ -156,7 +148,7 @@ public class EnderecoTest {
 	}
 	
 	@Test
-	public void deve_retornar_falso_quando_enderecos_possuirem_numeros_diferentes() {
+	void deve_retornar_falso_quando_enderecos_possuirem_numeros_diferentes() {
 	    Endereco endereco1 = new Endereco();
 	    endereco1.setCep("06454-000");
 	    endereco1.setNumero(150);
@@ -171,7 +163,7 @@ public class EnderecoTest {
 	}
 
 	@Test
-	public void deve_retornar_falso_quando_enderecos_possuirem_logradouros_diferentes() {
+	void deve_retornar_falso_quando_enderecos_possuirem_logradouros_diferentes() {
 	    Endereco endereco1 = new Endereco();
 	    endereco1.setCep("06454-000");
 	    endereco1.setNumero(150);

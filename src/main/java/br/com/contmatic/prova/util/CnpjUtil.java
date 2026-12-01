@@ -1,7 +1,7 @@
 package br.com.contmatic.prova.util;
 
 import static br.com.contmatic.prova.constantes.CnpjConstantes.*;
-import br.com.contmatic.prova.constantes.CnpjConstantes;
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 
 public final class CnpjUtil {
 	
@@ -9,66 +9,50 @@ public final class CnpjUtil {
 		
 	}
 	
-	public static boolean isCnpjValido(String cnpj) {
-		if (cnpjNaoInformado(cnpj)) {
-		    return false;
-		}
-		String cnpjLimpo = removerFormatacao(cnpj);
-		if (cnpjLimpo.length() != TAMANHO_CNPJ) {
-			return false;
-		}
-		if (!temFormatoValido(cnpj)) {
-		    return false;
-		}
-		if (possuiTodosOsDigitosIguais(cnpjLimpo)) {
-		    return false;
-		}
-		return digitosVerificadoresConferem(cnpjLimpo);
-	}
-	
-	public static String getMensagemValidacaoCnpj(String cnpj) {
-		if (cnpjNaoInformado(cnpj)) {
-		    return MENSAGEM_CNPJ_OBRIGATORIO;
-		}
-	    if (isCnpjValido(cnpj) == false) {
-	        return MENSAGEM_CNPJ_INVALIDO;
+	public static void validateCnpj(String cnpj) {
+	    isNotNull(cnpj, "cnpj");
+	    isNotBlank(cnpj, "cnpj");
+	    if (!hasValidFormat(cnpj)) {
+	        throw new IllegalArgumentException(MENSAGEM_CNPJ_INVALIDO);
 	    }
-	    return "";
+	    String cnpjLimpo = removeFormatting(cnpj);
+	    if (hasAllIdenticalDigits(cnpjLimpo)) {
+	        throw new IllegalArgumentException(MENSAGEM_CNPJ_INVALIDO);
+	    }
+	    if (!checkVerificationDigits(cnpjLimpo)) {
+	        throw new IllegalArgumentException(MENSAGEM_CNPJ_INVALIDO);
+	    }
 	}
-	
-	private static boolean digitosVerificadoresConferem(String cnpj) {
-	    int primeiroDigito = calcularPrimeiroDigito(cnpj.substring(INDICE_INICIAL, QUANTIDADE_DIGITOS_BASE_CNPJ));
-	    int segundoDigito = calcularSegundoDigito(cnpj.substring(INDICE_INICIAL, QUANTIDADE_DIGITOS_COM_PRIMEIRO_VERIFICADOR));
+
+	private static boolean checkVerificationDigits(String cnpj) {
+	    int primeiroDigito = calculateFirstDigit(cnpj.substring(INDICE_INICIAL, QUANTIDADE_DIGITOS_BASE_CNPJ));
+	    int segundoDigito = calculateSecondDigit(cnpj.substring(INDICE_INICIAL, QUANTIDADE_DIGITOS_COM_PRIMEIRO_VERIFICADOR));
 	    int primeiroDigitoInformado = Character.getNumericValue(cnpj.charAt(INDICE_PRIMEIRO_DIGITO_VERIFICADOR));
 	    int segundoDigitoInformado = Character.getNumericValue(cnpj.charAt(INDICE_SEGUNDO_DIGITO_VERIFICADOR));
 	    return primeiroDigito == primeiroDigitoInformado && segundoDigito == segundoDigitoInformado;
 	}
 	
-	private static String removerFormatacao(String cnpj) {
+	private static String removeFormatting(String cnpj) {
 		return cnpj.replaceAll(FORMATO_CARACTERES_NAO_NUMERICOS, ""); 
 	}
 	
-	private static boolean temFormatoValido(String cnpj) {
+	private static boolean hasValidFormat(String cnpj) {
 	    return cnpj.matches(FORMATO_CNPJ);
 	}
 	
-	private static boolean possuiTodosOsDigitosIguais(String cnpj) {
+	private static boolean hasAllIdenticalDigits(String cnpj) {
 	    return cnpj.matches(FORMATO_DIGITOS_IGUAIS); 
 	}
-	
-	private static boolean cnpjNaoInformado(String cnpj) {
-		return ValidacaoUtil.isTextoInformado(cnpj) == false;
+
+	private static int calculateFirstDigit(String cnpj) {
+	    return calculateVerificationDigit(cnpj, getPesosPrimeiroDigito());
 	}
 	
-	private static int calcularPrimeiroDigito(String cnpj) {
-	    return calcularDigitoVerificador(cnpj, CnpjConstantes.getPesosPrimeiroDigito());
+	private static int calculateSecondDigit(String cnpj) {
+	    return calculateVerificationDigit(cnpj, getPesosSegundoDigito());
 	}
 	
-	private static int calcularSegundoDigito(String cnpj) {
-	    return calcularDigitoVerificador(cnpj, CnpjConstantes.getPesosSegundoDigito());
-	}
-	
-	private static int calcularDigitoVerificador(String cnpj, int[] pesos) {
+	private static int calculateVerificationDigit(String cnpj, int[] pesos) {
 	    int soma = VALOR_INICIAL_SOMA;
 	    for (int indice = INDICE_INICIAL; indice < pesos.length; indice++) {
 	        int numero = Character.getNumericValue(cnpj.charAt(indice));

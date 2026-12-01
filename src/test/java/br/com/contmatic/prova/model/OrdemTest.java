@@ -13,13 +13,13 @@ public class OrdemTest {
 
 	@Test
 	@Order(1)
-	public void deve_executar_primeiro_teste() {
+	void deve_executar_primeiro_teste() {
 	    assertThat(1, is(1));
 	}
 
 	@Test
 	@Order(2)
-	public void deve_executar_segundo_teste() {
+	void deve_executar_segundo_teste() {
 	    assertThat(2, is(2));
 	}
 	

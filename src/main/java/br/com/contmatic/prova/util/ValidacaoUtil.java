@@ -1,7 +1,7 @@
 package br.com.contmatic.prova.util;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import static br.com.contmatic.prova.constantes.ValidacaoConstantes.*;
 
 public final class ValidacaoUtil {
 	
@@ -9,35 +9,57 @@ public final class ValidacaoUtil {
 
 	}
 	
-	public static boolean isTextoInformado(String texto) {
-	    return texto != null && !texto.isBlank();
+	public static void isNotNull(Object object, String campo) {
+		if (object == null) {
+			throw new IllegalArgumentException(String.format(CAMPO_NAO_PODE_SER_NULO, campo));
+		}
 	}
 	
-	public static boolean isNumeroPositivo(BigDecimal numero) {
-	    return numero != null && numero.signum() > 0;
+	public static void isNotBlank(String texto, String campo) {
+		isNotNull(texto, campo);
+		if (texto.isBlank()) {
+			throw new IllegalArgumentException(String.format(CAMPO_NAO_PODE_SER_VAZIO, campo));
+		}
 	}
 
-	public static boolean isNumeroPositivo(Integer numero) {
-	    return numero != null && numero > 0; 
+	public static void isPositive(BigDecimal numero, String campo) {
+		isNotNull(numero, campo);
+		if (numero.signum() <= 0) {
+			throw new IllegalArgumentException(String.format(CAMPO_DEVE_SER_POSITIVO, campo));
+		}
 	}
 	
-	public static boolean isNumeroNaoNegativo(BigDecimal numero) {
-		return numero != null && numero.signum() >= 0;
-	}
-	public static boolean isNumeroNaoNegativo(Integer numero) {
-		return numero != null && numero >= 0; // 
-	}
+	public static void isPositive(Integer numero, String campo) {
+        isNotNull(numero, campo);
+        if (numero <= 0) {
+            throw new IllegalArgumentException(String.format(CAMPO_DEVE_SER_POSITIVO, campo));
+        }
+    }
 
-	public static boolean isDataInformada(LocalDate data) {
-	    return data != null;
+	public static void isNonNegative(BigDecimal numero, String campo) {
+		isNotNull(numero, campo);
+		if (numero.signum() < 0) {
+			throw new IllegalArgumentException(String.format(CAMPO_NAO_PODE_SER_NEGATIVO, campo));		
+		}
 	}
 	
-	public static boolean isBooleanInformado(Boolean valor) {
-	    return valor != null;
-	}
+	public static void isNonNegative(Integer numero, String campo) {
+		isNotNull(numero, campo);
+        if (numero < 0) {
+            throw new IllegalArgumentException(String.format(CAMPO_NAO_PODE_SER_NEGATIVO, campo));
+        }
+    }
 	
-	public static boolean temTamanhoValido(String texto, int tamanhoMinimo, int tamanhoMaximo) {
-	    return isTextoInformado(texto) && texto.length() >= tamanhoMinimo && texto.length() <= tamanhoMaximo;
+	public static void hasValidLength(String texto, int tamanhoMinimo, int tamanhoMaximo, String campo) {
+        if (texto != null && (texto.length() < tamanhoMinimo || texto.length() > tamanhoMaximo)) {
+            throw new IllegalArgumentException(String.format(CAMPO_TAMANHO_INVALIDO, campo, tamanhoMinimo, tamanhoMaximo));
+        }
+    }
+	
+	public static void isRegexValid(String texto, String regex, String campo) {
+		if (texto != null && !texto.matches(regex)) {
+			throw new IllegalArgumentException(String.format(CAMPO_FORMATO_INVALIDO, campo));
+		}
 	}
 
 }

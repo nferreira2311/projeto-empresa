@@ -1,8 +1,12 @@
 package br.com.contmatic.prova.model;
 
 import java.util.Objects;
+import java.util.Locale;
 
-public class Endereco {
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.*;
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+
+public class Endereco extends Auditoria {
 
 	
 	private String logradouro;
@@ -19,14 +23,15 @@ public class Endereco {
 	
 	private String cep;
 	
-	private Auditoria auditoria;
-	
 
 	
 	public String getLogradouro() {
 		return logradouro;
 	}
 	public void setLogradouro(String logradouro) {
+		isNotNull(logradouro, "logradouro");
+		isNotBlank(logradouro, "logradouro");
+		hasValidLength(logradouro, TAMANHO_LOGRADOURO_MINIMO, TAMANHO_LOGRADOURO_MAXIMO, "logradouro");
 		this.logradouro = logradouro;
 	}
 	
@@ -35,6 +40,7 @@ public class Endereco {
 		return numero;
 	}
 	public void setNumero(Integer numero) {
+		isPositive(numero, "numero");
 		this.numero = numero;
 	}
 	
@@ -43,6 +49,7 @@ public class Endereco {
 		return complemento;
 	}
 	public void setComplemento(String complemento) {
+		hasValidLength(complemento, 0, TAMANHO_COMPLEMENTO_MAXIMO, "complemento");
 		this.complemento = complemento;
 	}
 	
@@ -51,6 +58,9 @@ public class Endereco {
 		return  bairro;
 	}
 	public void setBairro(String bairro) {
+		isNotNull(bairro, "bairro");
+		isNotBlank(bairro, "bairro");
+		hasValidLength(bairro, TAMANHO_BAIRRO_MINIMO, TAMANHO_BAIRRO_MAXIMO, "bairro");
 		this.bairro = bairro;
 	}
 	
@@ -59,6 +69,9 @@ public class Endereco {
 		return cidade;
 	}
 	public void setCidade(String cidade) {
+		isNotNull(cidade, "cidade");
+		isNotBlank(cidade, "cidade");
+		hasValidLength(cidade, TAMANHO_CIDADE_MINIMO, TAMANHO_CIDADE_MAXIMO, "cidade");
 		this.cidade = cidade;
 	}
 	
@@ -67,6 +80,9 @@ public class Endereco {
 		return estado;
 	}
 	public void setEstado(String estado) {
+		isNotNull(estado, "estado");
+		isNotBlank(estado, "estado");
+		isRegexValid(estado.toUpperCase(Locale.ROOT), SIGLAS_ESTADOS_VALIDAS, "estado");
 		this.estado = estado;
 	}
 	
@@ -75,18 +91,12 @@ public class Endereco {
 		return cep;
 	}
 	public void setCep(String cep) {
+		isNotNull(cep, "cep");
+		isNotBlank(cep, "cep");
+		isRegexValid(cep, FORMATO_CEP, "cep");
 		this.cep = cep;
 	}
-
 	
-	public Auditoria getAuditoria() {
-		return auditoria;
-	}
-	public void setAuditoria(Auditoria auditoria) {
-		this.auditoria = auditoria;
-	}
-	
-
 	
 	@Override
 	public boolean equals(Object obj) {
@@ -121,7 +131,6 @@ public class Endereco {
 		builder.append(", Cidade: ").append(cidade);
 		builder.append(", Estado: ").append(estado);
 		builder.append(", Cep: ").append(cep);
-		builder.append(", Auditoria: ").append(auditoria);
 		builder.append("]");
 		
 		return builder.toString();

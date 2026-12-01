@@ -5,7 +5,12 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-public class Empresa {
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.*;
+
+import static br.com.contmatic.prova.util.CnpjUtil.validateCnpj;
+
+public class Empresa extends Auditoria { 
 
 	
 	private String cnpj;
@@ -22,11 +27,11 @@ public class Empresa {
 	
 	private List<Contato> contatos;
 	
-	private Auditoria auditoria; 
-	
+	// TODO auditoria nao é campo, é extensão
+	// TODO estudar sobre orientação a objetos
 	
 	public Empresa() { 
-		
+
 	}
 	
 	public Empresa(String cnpj) { 
@@ -38,13 +43,17 @@ public class Empresa {
 		this.razaoSocial = razaoSocial;
 	}
 	
-
+    // TODO Ctrl + shift + M > import static
+	// TODO Validações pra todos os campos
+	// TODO colocar em constantes
+	// TODO 
 	
 	public String getCnpj() {
 		return cnpj;
 	}
 	
 	public void setCnpj(String cnpj) {
+		validateCnpj(cnpj);
 		this.cnpj = cnpj;
 	}
 	
@@ -53,6 +62,9 @@ public class Empresa {
 	}
 	
 	public void setRazaoSocial(String razaoSocial) {
+		isNotNull(razaoSocial, "razaoSocial");
+		isNotBlank(razaoSocial, "razaoSocial");
+		hasValidLength(razaoSocial, TAMANHO_RAZAO_SOCIAL_MINIMO, TAMANHO_RAZAO_SOCIAL_MAXIMO, "razaoSocial");
 		this.razaoSocial = razaoSocial;
 	}
 	
@@ -61,6 +73,9 @@ public class Empresa {
 	}
 	
 	public void setNomeFantasia(String nomeFantasia) {
+		isNotNull(nomeFantasia, "nomeFantasia");
+		isNotBlank(nomeFantasia, "nomeFantasia");
+		hasValidLength(nomeFantasia, TAMANHO_NOME_FANTASIA_MINIMO, TAMANHO_NOME_FANTASIA_MAXIMO, "nomeFantasia");
 		this.nomeFantasia = nomeFantasia;
 	}
 	
@@ -69,6 +84,7 @@ public class Empresa {
 	}
 	
 	public void setDataAbertura(LocalDate dataAbertura) {
+		isNotNull(dataAbertura, "dataAbertura");
 		this.dataAbertura = dataAbertura;
 	}
 	
@@ -77,6 +93,7 @@ public class Empresa {
 	}
 	
 	public void setCapitalSocial(BigDecimal capitalSocial) {
+		isPositive(capitalSocial, "capitalSocial");
 		this.capitalSocial = capitalSocial;
 	}
 	
@@ -85,6 +102,7 @@ public class Empresa {
 	}
 	
 	public void setAtiva(Boolean ativa) {
+		isNotNull(ativa, "ativa");
 		this.ativa = ativa;
 	}
 	
@@ -93,19 +111,11 @@ public class Empresa {
 	}
 	
 	public void setContatos(List<Contato> contatos) {
+		isNotNull(contatos, "contatos");
 		this.contatos = contatos;
 	}
-	
-	public Auditoria getAuditoria() {
-		return auditoria;
-	}
-	
-	public void setAuditoria(Auditoria auditoria) {
-		this.auditoria = auditoria;
-	}
-	
-	
-	
+
+
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj) { 
@@ -126,7 +136,6 @@ public class Empresa {
 	
 	@Override
 	public String toString() {
-		
 		StringBuilder builder = new StringBuilder();
 		
 		builder.append("Empresa: [");
@@ -137,7 +146,6 @@ public class Empresa {
 		builder.append(", Capital Social: ").append(capitalSocial);
 		builder.append(", Ativa: ").append(ativa);
 		builder.append(", Contatos: ").append(contatos);
-		builder.append(", Auditoria: ").append(auditoria);
 		builder.append("]");
 				
 		return builder.toString();

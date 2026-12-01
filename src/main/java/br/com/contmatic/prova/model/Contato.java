@@ -1,20 +1,21 @@
 package br.com.contmatic.prova.model;
 
 import java.util.Objects;
+import java.util.List;
 
-public class Contato {
+import static br.com.contmatic.prova.constantes.ContatoConstantes.*;
+import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 
-
+public class Contato extends Auditoria {
+	
 	
 	private String nome;
 	
 	private String email;
 	
-	private String telefone;
+	private List<Telefone> telefones;
 	
 	private String cargo;
-	
-	private Auditoria auditoria;
 	
 
 	
@@ -23,6 +24,9 @@ public class Contato {
 	}
 	
 	public void setNome(String nome) {
+		isNotNull(nome, "nome");
+		isNotBlank(nome, "nome");
+		hasValidLength(nome, TAMANHO_NOME_MINIMO, TAMANHO_NOME_MAXIMO, "nome");
 		this.nome = nome;
 	}
 	
@@ -31,15 +35,20 @@ public class Contato {
 	}
 	
 	public void setEmail(String email) {
+		isNotNull(email, "email");
+		isNotBlank(email, "email");
+		hasValidLength(email, TAMANHO_EMAIL_MINIMO, TAMANHO_EMAIL_MAXIMO, "email");
+		isRegexValid(email, FORMATO_EMAIL, "email");
 		this.email = email;
 	}
 	
-	public String getTelefone() {
-		return telefone;
+	public List<Telefone> getTelefones() {
+	    return telefones;
 	}
 	
-	public void setTelefone(String telefone) {
-		this.telefone = telefone;
+	public void setTelefones(List<Telefone> telefones) {
+	    isNotNull(telefones, "telefones");
+	    this.telefones = telefones;
 	}
 	
 	public String getCargo() {
@@ -47,15 +56,10 @@ public class Contato {
 	}
 	
 	public void setCargo(String cargo) {
+		isNotNull(cargo, "cargo");
+		isNotBlank(cargo, "cargo");
+		hasValidLength(cargo, TAMANHO_CARGO_MINIMO, TAMANHO_CARGO_MAXIMO, "cargo");
 		this.cargo = cargo;
-	}
-
-	public Auditoria getAuditoria() {
-		return auditoria;
-	}
-	
-	public void setAuditoria(Auditoria auditoria) {
-		this.auditoria = auditoria;
 	}
 	
 	
@@ -86,9 +90,8 @@ public class Contato {
 		builder.append("Contato: [");
 		builder.append("Nome: ").append(nome);
 		builder.append(", Email: ").append(email);
-		builder.append(", Telefone: ").append(telefone);
+		builder.append(", Telefones: ").append(telefones);
 		builder.append(", Cargo: ").append(cargo);
-		builder.append(", Auditoria:").append(auditoria);
 		builder.append("]");
 		
 		return builder.toString();

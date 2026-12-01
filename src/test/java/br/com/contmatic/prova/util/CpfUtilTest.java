@@ -1,125 +1,89 @@
 package br.com.contmatic.prova.util;
 
-import static br.com.contmatic.prova.util.CpfUtil.isCpfValido;
+import static br.com.contmatic.prova.util.CpfUtil.validateCpf;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static br.com.contmatic.prova.util.CpfUtil.getMensagemValidacaoCpf;
-
 
 import org.junit.jupiter.api.Test;
 
 public class CpfUtilTest {
 
 	@Test
-	public void deve_retornar_true_quando_cpf_for_valido_com_mascara() {
-		boolean resultado = isCpfValido("397.282.460-21");
-		assertThat(resultado, is(true));
+	void deve_validar_cpf_com_mascara() {
+	    assertDoesNotThrow(() -> validateCpf("397.282.460-21"));
 	}
 	
 	@Test
-	public void deve_retornar_true_quando_cpf_for_valido_sem_mascara() {
-		boolean resultado = isCpfValido("73818059012");
-		assertThat(resultado, is(true));
+	void deve_validar_cpf_sem_mascara() {
+	    assertDoesNotThrow(() -> validateCpf("73818059012"));
 	}
 
 	@Test
-	public void deve_retornar_false_quando_cpf_for_nulo() {
-	    boolean resultado = isCpfValido(null);
-	    assertThat(resultado, is(false));
+	void deve_validar_cpf_com_primeiro_digito_verificador_zero() {
+	    assertDoesNotThrow(() -> validateCpf("87386301502"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_cpf_estiver_vazio() {
-	    boolean resultado = isCpfValido("");
-	    assertThat(resultado, is(false));
+	void deve_validar_cpf_com_segundo_digito_verificador_zero() {
+	    assertDoesNotThrow(() -> validateCpf("762.943.750-10"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_cpf_conter_apenas_espacos() {
-	    boolean resultado = isCpfValido("   ");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_cpf_for_nulo() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf(null));
+	    assertThat(excecao.getMessage(), is("O campo cpf não pode ser nulo"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_cpf_tiver_quantidade_incorreta_de_digitos() {
-	    boolean resultado = isCpfValido("123456789");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_cpf_for_vazio() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf(""));
+	    assertThat(excecao.getMessage(), is("O campo cpf não pode ser vazio"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_cpf_tiver_todos_os_digitos_iguais() {
-	    boolean resultado = isCpfValido("111.111.111-11");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_cpf_conter_apenas_espacos() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("  "));
+	    assertThat(excecao.getMessage(), is("O campo cpf não pode ser vazio"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_primeiro_digito_verificador_estiver_incorreto() {
-	    boolean resultado = isCpfValido("529.982.247-35");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_cpf_tiver_quantidade_incorreta_de_digitos() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("123456789"));
+	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_segundo_digito_verificador_estiver_incorreto() {
-	    boolean resultado = isCpfValido("529.982.247-26");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_cpf_tiver_todos_os_digitos_iguais() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("11111111111"));
+	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_cpf_conter_letras() {
-	    boolean resultado = isCpfValido("ABC.982.247-25");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_primeiro_digito_verificador_estiver_incorreto() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("529.982.247-35"));
+	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 	
 	@Test
-	public void deve_retornar_false_quando_cpf_tiver_mascara_incorreta() {
-	    boolean resultado = isCpfValido("529.982247-25");
-	    assertThat(resultado, is(false));
+	void deve_lancar_excecao_quando_segundo_digito_verificador_estiver_incorreto() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("529.982.248-05"));
+	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 	
 	@Test
-	public void deve_retornar_mensagem_de_obrigatoriedade_quando_cpf_for_nulo() {
-	    String resultado = getMensagemValidacaoCpf(null);
-	    assertThat(resultado, is("O CPF deve ser informado!"));
+	void deve_lancar_excecao_quando_cpf_conter_letras() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("ABC.982.248-26"));
+	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 	
 	@Test
-	public void deve_retornar_mensagem_de_obrigatoriedade_quando_cpf_estiver_vazio() {
-	    String resultado = getMensagemValidacaoCpf("");
-	    assertThat(resultado, is("O CPF deve ser informado!"));
-	}
-	
-	@Test
-	public void deve_retornar_mensagem_de_obrigatoriedade_quando_cpf_conter_apenas_espacos() {
-	    String resultado = getMensagemValidacaoCpf("   ");
-	    assertThat(resultado, is("O CPF deve ser informado!"));
-	}
-	
-	@Test
-	public void deve_retornar_mensagem_de_cpf_invalido_quando_digitos_verificadores_estiverem_incorretos() {
-	    String resultado = getMensagemValidacaoCpf("529.982.247-35");
-	    assertThat(resultado, is("O CPF informado é inválido. Digite um CPF válido!"));
-	}
-
-	@Test
-	public void deve_retornar_mensagem_vazia_quando_cpf_valido_com_mascara() {
-	    String resultado = getMensagemValidacaoCpf("529.982.247-25");
-	    assertThat(resultado, is(""));
-	}
-
-	@Test
-	public void deve_retornar_mensagem_vazia_quando_cpf_valido_sem_mascara() {
-	    String resultado = getMensagemValidacaoCpf("52998224725");
-	    assertThat(resultado, is(""));
-	}
-	
-	@Test
-	public void nao_deve_aceitar_cpf_com_menos_digitos() {
-	    assertThat(CpfUtil.isCpfValido("5299822472"), is(false));
-	}
-	
-	@Test
-	public void deve_aceitar_cpf_com_primeiro_digito_verificador_zero() {
-	    assertThat(CpfUtil.isCpfValido("87386301502"), is(true));
+	void deve_lancar_excecao_quando_cpf_tiver_mascara_incorreta() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class, () -> validateCpf("529.982247-25"));
+	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 
 }
