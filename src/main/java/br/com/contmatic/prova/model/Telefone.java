@@ -63,13 +63,10 @@ public class Telefone extends Auditoria {
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
-
-        builder.append("Telefone [ddd=");
-        builder.append(ddd);
-        builder.append(", numero=");
-        builder.append(numero);
+        builder.append("Telefone: [");
+        builder.append("DDD: ").append(ddd);
+        builder.append(", Número: ").append(numero);
         builder.append("]");
-
         return builder.toString();
     }
 

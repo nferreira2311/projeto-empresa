@@ -17,7 +17,7 @@ public class Contato extends Auditoria {
 	
 	private String cargo;
 	
-
+	
 	
 	public String getNome() {
 		return nome;

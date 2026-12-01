@@ -21,7 +21,6 @@ public abstract class Auditoria {
 	private String ipAlteracao;
 	
 
-	
 	public String getUsuarioCriacao() {
 		return usuarioCriacao;
 	}

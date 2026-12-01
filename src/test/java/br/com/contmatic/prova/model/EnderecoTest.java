@@ -2,83 +2,81 @@ package br.com.contmatic.prova.model;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-
 import static org.hamcrest.Matchers.notNullValue;
-import org.junit.jupiter.api.Test;
 import static org.hamcrest.Matchers.containsString;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 
 public class EnderecoTest {
 	
+	private Endereco endereco;
+	
+	@BeforeEach
+	void setUp() {
+		endereco = new Endereco();
+	}
+	
 	@Test
 	void deve_criar_uma_instancia_com_construtor_vazio() {
-	    Endereco endereco = new Endereco();
 	    assertThat(endereco, is(notNullValue()));
 	}
 	
 	@Test
 	void deve_armazenar_logradouro() {
-	    Endereco endereco = new Endereco();
 	    endereco.setLogradouro("Avenida Ferreira");
 	    assertThat(endereco.getLogradouro(), is("Avenida Ferreira"));
 	}
 	
 	@Test
 	void deve_armazenar_numero() {
-	    Endereco endereco = new Endereco();
 	    endereco.setNumero(1);
 	    assertThat(endereco.getNumero(), is(1));
 	}
 	
 	@Test
 	void deve_armazenar_complemento() {
-	    Endereco endereco = new Endereco();
 	    endereco.setComplemento("Bloco 1");
 	    assertThat(endereco.getComplemento(), is("Bloco 1"));
 	}
 	
 	@Test
 	void deve_armazenar_bairro() {
-	    Endereco endereco = new Endereco();
 	    endereco.setBairro("Paulista");
 	    assertThat(endereco.getBairro(), is("Paulista"));
 	}
 	
 	@Test
 	void deve_armazenar_cidade() {
-	    Endereco endereco = new Endereco();
 	    endereco.setCidade("São Paulo");
 	    assertThat(endereco.getCidade(), is("São Paulo"));
 	}
 	
 	@Test
 	void deve_armazenar_estado() {
-	    Endereco endereco = new Endereco();
 	    endereco.setEstado("SP");
 	    assertThat(endereco.getEstado(), is("SP"));
 	}
 	
 	@Test
 	void deve_armazenar_cep() {
-	    Endereco endereco = new Endereco();
 	    endereco.setCep("06454-000");
 	    assertThat(endereco.getCep(), is("06454-000"));
 	}
 	
 	@Test
 	void deve_retornar_true_quando_comparar_o_mesmo_objeto() {
-	    Endereco endereco = new Endereco();
 	    assertThat(endereco.equals(endereco), is(true));
 	}
 
 	@Test
 	void deve_retornar_false_quando_comparar_com_null() {
-	    Endereco endereco = new Endereco();
 	    assertThat(endereco.equals(null), is(false));
 	}
 
 	@Test
 	void deve_retornar_false_quando_comparar_com_objeto_de_outro_tipo() {
-	    Endereco endereco = new Endereco();
 	    Object outroObjeto = "Endereco";
 	    assertThat(endereco.equals(outroObjeto), is(false));
 	}
@@ -127,7 +125,6 @@ public class EnderecoTest {
 	
 	@Test
 	void deve_conter_atributos_no_to_string() {
-	    Endereco endereco = new Endereco();
 	    endereco.setLogradouro("Avenida Ferreira");
 	    endereco.setNumero(1);
 	    endereco.setComplemento("Bloco 1");

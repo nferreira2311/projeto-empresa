@@ -6,9 +6,17 @@ import static org.hamcrest.Matchers.notNullValue;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TelefoneTest {
+	
+	private Telefone telefone;
+
+	@BeforeEach
+	void setUp() {
+	    telefone = new Telefone("11", "987654321");
+	}
 	
 	@Test
 	void deve_instanciar_telefone_com_construtor_vazio() {
@@ -18,14 +26,12 @@ public class TelefoneTest {
 	
 	@Test
 	void deve_instanciar_telefone_com_ddd_e_numero() {
-	    Telefone telefone = new Telefone("11", "987654321");
 	    assertThat(telefone.getDdd(), is("11"));
 	    assertThat(telefone.getNumero(), is("987654321"));    
 	}
 
 	@Test
 	void deve_definir_ddd_quando_valor_for_valido() {
-	    Telefone telefone = new Telefone();
 	    telefone.setDdd("11");
 	    assertThat(telefone.getDdd(), is("11"));
 	}
@@ -57,14 +63,12 @@ public class TelefoneTest {
 	
 	@Test
 	void deve_definir_numero_quando_valor_for_valido() {
-	    Telefone telefone = new Telefone();
 	    telefone.setNumero("987654321");
 	    assertThat(telefone.getNumero(), is("987654321"));
 	}
 	
 	@Test
 	void deve_definir_numero_quando_tiver_oito_digitos() {
-	    Telefone telefone = new Telefone();
 	    telefone.setNumero("34567890");
 	    assertThat(telefone.getNumero(), is("34567890"));
 	}
@@ -117,19 +121,16 @@ public class TelefoneTest {
 	
 	@Test
 	void deve_retornar_verdadeiro_quando_comparar_telefone_com_ele_mesmo() {
-	    Telefone telefone = new Telefone("11", "987654321");
 	    assertThat(telefone.equals(telefone), is(true));
 	}
 	
 	@Test
 	void deve_retornar_falso_quando_comparar_telefone_com_null() {
-	    Telefone telefone = new Telefone("11", "987654321");
 	    assertThat(telefone.equals(null), is(false));
 	}
 	
 	@Test
 	void deve_retornar_falso_quando_comparar_telefone_com_objeto_de_outra_classe() {
-	    Telefone telefone = new Telefone("11", "987654321");
 	    Object objeto = new Object();
 	    assertThat(telefone.equals(objeto), is(false));
 	}
@@ -143,8 +144,7 @@ public class TelefoneTest {
 	
 	@Test
 	void deve_retornar_representacao_textual_do_telefone() {
-	    Telefone telefone = new Telefone("11", "987654321");
-	    assertThat(telefone.toString(), is("Telefone [ddd=11, numero=987654321]"));
+	    assertThat(telefone.toString(), is("Telefone: [DDD: 11, Número: 987654321]"));
 	}
 
 }

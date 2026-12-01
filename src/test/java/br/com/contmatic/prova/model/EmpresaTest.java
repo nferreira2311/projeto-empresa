@@ -11,13 +11,20 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class EmpresaTest {
 	
+	private Empresa empresa;
+	
+	@BeforeEach
+	void setUp() {
+		empresa = new Empresa();
+	}
+	
 	@Test
 	void deve_criar_uma_instancia_com_construtor_vazio() {
-		Empresa empresa = new Empresa(); 
 		assertThat(nonNull(empresa), is(true)); 
 	}
 	
@@ -41,7 +48,6 @@ public class EmpresaTest {
 
 	@Test
 	void deve_guardar_a_razao_social_informada() {
-		Empresa empresa = new Empresa();
 		empresa.setRazaoSocial("Padaria Pão Bom");	
 		assertThat(empresa.getRazaoSocial(), is("Padaria Pão Bom"));
 	}
@@ -69,7 +75,6 @@ public class EmpresaTest {
 
 	@Test
 	void deve_definir_lista_de_contatos() { 
-		Empresa empresa = new Empresa();
 		List<Contato> contatos = new ArrayList<>();
 		Contato contato = new Contato();
 		contatos.add(contato);
@@ -79,7 +84,6 @@ public class EmpresaTest {
 	
 	@Test
 	void deve_definir_lista_de_contatos_vazia() { 
-		Empresa empresa = new Empresa();
 		List<Contato> contatos = new ArrayList<>();
 		empresa.setContatos(contatos);
 		assertThat(empresa.getContatos().isEmpty(), is(true)); 
@@ -87,7 +91,6 @@ public class EmpresaTest {
 
 	@Test
 	void deve_armazenar_cnpj() {
-	    Empresa empresa = new Empresa();
 	    String cnpj = "11222333000181";
 	    empresa.setCnpj(cnpj);
 	    assertThat(empresa.getCnpj(), is(cnpj));
@@ -95,14 +98,12 @@ public class EmpresaTest {
 	
 	@Test
 	void deve_armazenar_nome_fantasia() { 
-		Empresa empresa = new Empresa();
 		empresa.setNomeFantasia("Padaria Pão Bom");
 		assertThat(empresa.getNomeFantasia(), is("Padaria Pão Bom"));
 	}
 	
 	@Test
 	void deve_armazenar_data_abertura() {
-		Empresa empresa = new Empresa();
 		LocalDate data = LocalDate.of(2026, 11, 03);
 		empresa.setDataAbertura(data);
 		assertThat(empresa.getDataAbertura(), is(data));
@@ -110,7 +111,6 @@ public class EmpresaTest {
 
 	@Test
 	void deve_armazenar_capital_social() {
-		Empresa empresa = new Empresa();
 		BigDecimal capital = new BigDecimal("50000.00");
 		empresa.setCapitalSocial(capital);
 		assertThat(empresa.getCapitalSocial(), is(capital));	
@@ -118,14 +118,12 @@ public class EmpresaTest {
 	
 	@Test
 	void deve_armazenar_status_ativo_da_empresa() {
-		Empresa empresa = new Empresa();
 		empresa.setAtiva(true);
 		assertThat(empresa.getAtiva(), is(true));
 	}
 
 	@Test
 	void deve_armazenar_status_inativo_da_empresa() {
-		Empresa empresa = new Empresa();
 		empresa.setAtiva(false);
 		assertThat(empresa.getAtiva(), is(false));
 	}
@@ -178,7 +176,6 @@ public class EmpresaTest {
 	
 	@Test
 	void deve_lancar_excecao_quando_lista_de_contatos_for_nula() {
-	    Empresa empresa = new Empresa();
 	    assertThrows(IllegalArgumentException.class, () -> empresa.setContatos(null));
 	}
 

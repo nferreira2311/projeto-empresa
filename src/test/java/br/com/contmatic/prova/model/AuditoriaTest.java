@@ -5,6 +5,8 @@ import static org.hamcrest.Matchers.is;
 
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.containsString;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
@@ -12,6 +14,13 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Timeout;
 
 public class AuditoriaTest {
+	
+	private Auditoria auditoria;
+	
+	@BeforeEach
+	void setUp() {
+		auditoria = new AuditoriaConcreta();
+	}
 
 	@Test
 	@Timeout(value = 5, unit = TimeUnit.SECONDS) 
@@ -22,21 +31,18 @@ public class AuditoriaTest {
 	
 	@Test
 	void deve_armazenar_usuario_criacao() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    auditoria.setUsuarioCriacao("admin");
 	    assertThat(auditoria.getUsuarioCriacao(), is("admin"));
 	}
 
 	@Test
 	void deve_armazenar_usuario_alteracao() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    auditoria.setUsuarioAlteracao("usuario1");
 	    assertThat(auditoria.getUsuarioAlteracao(), is("usuario1"));
 	}
 
 	@Test
 	void deve_armazenar_data_hora_criacao() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    LocalDateTime data = LocalDateTime.of(2026, 01, 01, 10, 30);
 	    auditoria.setDataHoraCriacao(data);
 	    assertThat(auditoria.getDataHoraCriacao(), is(data));
@@ -44,7 +50,6 @@ public class AuditoriaTest {
 
 	@Test
 	void deve_armazenar_data_hora_alteracao() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    LocalDateTime data = LocalDateTime.of(2026, 01, 01, 11, 30);
 	    auditoria.setDataHoraAlteracao(data);
 	    assertThat(auditoria.getDataHoraAlteracao(), is(data));
@@ -52,35 +57,30 @@ public class AuditoriaTest {
 
 	@Test
 	void deve_armazenar_ip_criacao() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    auditoria.setIpCriacao("192.168.0.1");
 	    assertThat(auditoria.getIpCriacao(), is("192.168.0.1"));
 	}
 
 	@Test
 	void deve_armazenar_ip_alteracao() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    auditoria.setIpAlteracao("192.168.0.2");
 	    assertThat(auditoria.getIpAlteracao(), is("192.168.0.2"));
 	}
 
 	@Test
 	void deve_retornar_true_quando_comparar_o_mesmo_objeto() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    assertThat(auditoria.equals(auditoria), is(true));
 	}
 
 	@Test
 	void deve_retornar_false_quando_comparar_com_null() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    assertThat(auditoria.equals(null), is(false));
 	}
 
 	@Test
 	void deve_retornar_false_quando_comparar_com_objeto_de_outro_tipo() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    Object outroObjeto = "Auditoria";
-	    assertThat(auditoria.equals(outroObjeto), is(false)); // estava dando problema do modo antigo
+	    assertThat(auditoria.equals(outroObjeto), is(false)); 
 	}
 	
 	@Test
@@ -136,7 +136,6 @@ public class AuditoriaTest {
 	
 	@Test
 	void deve_conter_atributos_no_to_string() {
-	    Auditoria auditoria = new AuditoriaConcreta();
 	    auditoria.setUsuarioCriacao("admin");
 	    auditoria.setUsuarioAlteracao("usuario1");
 	    auditoria.setDataHoraCriacao(LocalDateTime.of(2026, 01, 01, 10, 30));
