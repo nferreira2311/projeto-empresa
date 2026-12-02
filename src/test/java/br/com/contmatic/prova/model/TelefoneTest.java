@@ -146,5 +146,44 @@ public class TelefoneTest {
 	void deve_retornar_representacao_textual_do_telefone() {
 	    assertThat(telefone.toString(), is("Telefone: [DDD: 11, Número: 987654321]"));
 	}
+	
+	@Test
+	void deve_lancar_excecao_quando_ddd_tiver_tamanho_valido_mas_formato_invalido() {
+	    assertThrows(IllegalArgumentException.class, () -> new Telefone().setDdd("1A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_numero_tiver_tamanho_valido_mas_formato_invalido() {
+	    assertThrows(IllegalArgumentException.class, () -> new Telefone().setNumero("1234567A"));
+	}
+
+	@Test
+	void deve_retornar_verdadeiro_quando_telefones_tiverem_ambos_atributos_nulos() {
+	    Telefone telefone1 = new Telefone();
+	    Telefone telefone2 = new Telefone();
+	    assertThat(telefone1.equals(telefone2), is(true));
+	}
+
+	@Test
+	void deve_retornar_falso_quando_ddd_for_nulo_em_apenas_um_telefone() {
+	    Telefone telefone1 = new Telefone();
+	    Telefone telefone2 = new Telefone("11", "987654321");
+	    assertThat(telefone1.equals(telefone2), is(false));
+	}
+
+	@Test
+	void deve_retornar_falso_quando_numero_for_nulo_em_apenas_um_telefone() {
+	    Telefone telefone1 = new Telefone();
+	    Telefone telefone2 = new Telefone("11", "987654321");
+	    telefone1.setDdd("11");
+	    assertThat(telefone1.equals(telefone2), is(false));
+	}
+
+	@Test
+	void deve_retornar_mesmo_hashcode_quando_ambos_atributos_fore_m_nulos() {
+	    Telefone telefone1 = new Telefone();
+	    Telefone telefone2 = new Telefone();
+	    assertThat(telefone1.hashCode(), is(telefone2.hashCode()));
+	}
 
 }

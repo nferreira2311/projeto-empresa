@@ -1,11 +1,24 @@
 package br.com.contmatic.prova.model;
 
-import static br.com.contmatic.prova.constantes.TelefoneConstantes.*;
 import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 
 import java.util.Objects;
 
 public class Telefone extends Auditoria {
+	
+	private static final int TAMANHO_DDD = 2;
+	
+	private static final int TAMANHO_NUMERO_MINIMO = 8;
+	
+	private static final int TAMANHO_NUMERO_MAXIMO = 9;
+
+	private static final String FORMATO_DDD = "\\d{2}";
+	
+	private static final String FORMATO_NUMERO = "\\d{8,9}";
+	
+	private static final String CAMPO_DDD = "ddd";
+	
+	private static final String CAMPO_NUMERO = "numero";
 
     private String ddd;
 
@@ -26,9 +39,9 @@ public class Telefone extends Auditoria {
     }
     
     public void setDdd(String ddd) {
-        isNotBlank(ddd, "ddd");
-        hasValidLength(ddd, TAMANHO_DDD, TAMANHO_DDD, "ddd");
-        isRegexValid(ddd, FORMATO_DDD, "ddd");
+        isNotBlank(ddd, CAMPO_DDD);
+        hasValidLength(ddd, TAMANHO_DDD, TAMANHO_DDD, CAMPO_DDD);
+        isRegexValid(ddd, FORMATO_DDD, CAMPO_DDD);
         this.ddd = ddd;
     }
     
@@ -37,9 +50,9 @@ public class Telefone extends Auditoria {
     }
     
     public void setNumero(String numero) {
-        isNotBlank(numero, "numero");
-        hasValidLength(numero, TAMANHO_NUMERO_MINIMO, TAMANHO_NUMERO_MAXIMO, "numero");
-        isRegexValid(numero, FORMATO_NUMERO, "numero");
+        isNotBlank(numero, CAMPO_NUMERO);
+        hasValidLength(numero, TAMANHO_NUMERO_MINIMO, TAMANHO_NUMERO_MAXIMO, CAMPO_NUMERO);
+        isRegexValid(numero, FORMATO_NUMERO, CAMPO_NUMERO);
         this.numero = numero;
     }
     

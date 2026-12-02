@@ -81,13 +81,6 @@ public class EmpresaTest {
 		empresa.setContatos(contatos);
 		assertThat(empresa.getContatos().size(), is(1));
 	}
-	
-	@Test
-	void deve_definir_lista_de_contatos_vazia() { 
-		List<Contato> contatos = new ArrayList<>();
-		empresa.setContatos(contatos);
-		assertThat(empresa.getContatos().isEmpty(), is(true)); 
-	}
 
 	@Test
 	void deve_armazenar_cnpj() {
@@ -177,6 +170,92 @@ public class EmpresaTest {
 	@Test
 	void deve_lancar_excecao_quando_lista_de_contatos_for_nula() {
 	    assertThrows(IllegalArgumentException.class, () -> empresa.setContatos(null));
+	}
+
+	
+	@Test
+	void deve_lancar_excecao_quando_cnpj_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setCnpj(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cnpj_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setCnpj("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cnpj_for_invalido() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setCnpj("11222333000180"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_razao_social_for_nula() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setRazaoSocial(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_razao_social_for_vazia() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setRazaoSocial("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_razao_social_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setRazaoSocial("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_razao_social_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setRazaoSocial("A".repeat(101)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_nome_fantasia_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setNomeFantasia(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_nome_fantasia_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setNomeFantasia("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_nome_fantasia_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setNomeFantasia("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_nome_fantasia_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setNomeFantasia("A".repeat(101)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_data_abertura_for_nula() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setDataAbertura(null));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_capital_social_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setCapitalSocial(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_capital_social_for_zero() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setCapitalSocial(BigDecimal.ZERO));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_capital_social_for_negativo() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setCapitalSocial(new BigDecimal("-100.00")));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_status_ativo_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setAtiva(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_lista_de_contatos_for_vazia() {
+	    assertThrows(IllegalArgumentException.class, () -> empresa.setContatos(List.of()));
 	}
 
 }

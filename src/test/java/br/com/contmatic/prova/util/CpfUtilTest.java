@@ -86,4 +86,19 @@ public class CpfUtilTest {
 	    assertThat(excecao.getMessage(), is("O CPF informado é inválido. Digite um CPF válido!"));
 	}
 
+	@Test
+	void deve_lancar_excecao_quando_cpf_valido_tiver_espacos_nas_extremidades() {
+	    assertThrows(IllegalArgumentException.class, () -> validateCpf(" 397.282.460-21 "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cpf_conter_caracteres_especiais() {
+	    assertThrows(IllegalArgumentException.class, () -> validateCpf("397.282.460@21"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cpf_sem_mascara_conter_letras() {
+	    assertThrows(IllegalArgumentException.class, () -> validateCpf("397282460A1"));
+	}
+	
 }

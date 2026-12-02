@@ -6,12 +6,22 @@ import java.util.List;
 import java.util.Objects;
 
 import static br.com.contmatic.prova.util.ValidacaoUtil.*;
-import static br.com.contmatic.prova.constantes.EmpresaConstantes.*;
 
 import static br.com.contmatic.prova.util.CnpjUtil.validateCnpj;
 
 public class Empresa extends Auditoria { 
 
+	private static final int TAMANHO_RAZAO_SOCIAL_MINIMO = 2;
+	
+	private static final int TAMANHO_RAZAO_SOCIAL_MAXIMO = 100;
+
+	private static final int TAMANHO_NOME_FANTASIA_MINIMO = 2;
+	
+	private static final int TAMANHO_NOME_FANTASIA_MAXIMO = 100;
+	
+	private static final String CAMPO_RAZAO_SOCIAL = "razaoSocial";
+	
+	private static final String CAMPO_NOME_FANTASIA = "nomeFantasia";
 	
 	private String cnpj;
 	
@@ -45,8 +55,10 @@ public class Empresa extends Auditoria {
 		return cnpj;
 	}
 	
-	public void setCnpj(String cnpj) {
+	public void setCnpj(String cnpj) { 
 		validateCnpj(cnpj);
+		isNotNull(cnpj, "cnpj");
+		isNotBlank(cnpj, "cnpj");
 		this.cnpj = cnpj;
 	}
 	
@@ -55,9 +67,9 @@ public class Empresa extends Auditoria {
 	}
 	
 	public void setRazaoSocial(String razaoSocial) {
-		isNotNull(razaoSocial, "razaoSocial");
-		isNotBlank(razaoSocial, "razaoSocial");
-		hasValidLength(razaoSocial, TAMANHO_RAZAO_SOCIAL_MINIMO, TAMANHO_RAZAO_SOCIAL_MAXIMO, "razaoSocial");
+		isNotNull(razaoSocial, CAMPO_RAZAO_SOCIAL);
+		isNotBlank(razaoSocial, CAMPO_RAZAO_SOCIAL);
+		hasValidLength(razaoSocial, TAMANHO_RAZAO_SOCIAL_MINIMO, TAMANHO_RAZAO_SOCIAL_MAXIMO, CAMPO_RAZAO_SOCIAL);
 		this.razaoSocial = razaoSocial;
 	}
 	
@@ -66,9 +78,9 @@ public class Empresa extends Auditoria {
 	}
 	
 	public void setNomeFantasia(String nomeFantasia) {
-		isNotNull(nomeFantasia, "nomeFantasia");
-		isNotBlank(nomeFantasia, "nomeFantasia");
-		hasValidLength(nomeFantasia, TAMANHO_NOME_FANTASIA_MINIMO, TAMANHO_NOME_FANTASIA_MAXIMO, "nomeFantasia");
+		isNotNull(nomeFantasia, CAMPO_NOME_FANTASIA);
+		isNotBlank(nomeFantasia, CAMPO_NOME_FANTASIA);
+		hasValidLength(nomeFantasia, TAMANHO_NOME_FANTASIA_MINIMO, TAMANHO_NOME_FANTASIA_MAXIMO, CAMPO_NOME_FANTASIA);
 		this.nomeFantasia = nomeFantasia;
 	}
 	
@@ -87,6 +99,7 @@ public class Empresa extends Auditoria {
 	
 	public void setCapitalSocial(BigDecimal capitalSocial) {
 		isPositive(capitalSocial, "capitalSocial");
+		isNotNull(capitalSocial, "capitalSocial");
 		this.capitalSocial = capitalSocial;
 	}
 	
@@ -105,6 +118,7 @@ public class Empresa extends Auditoria {
 	
 	public void setContatos(List<Contato> contatos) {
 		isNotNull(contatos, "contatos");
+		isNotEmpty(contatos, "contatos");
 		this.contatos = contatos;
 	}
 

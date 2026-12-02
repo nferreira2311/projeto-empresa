@@ -5,6 +5,9 @@ import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
+
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.Test;
@@ -105,6 +108,52 @@ public class ValidacaoUtilTest {
 	@Test
 	void nao_deve_lancar_excecao_quando_texto_for_nulo_na_validacao_regex() {
 	    assertDoesNotThrow(() -> isRegexValid(null, "\\d{5}", "cep"));
+	}
+
+	@Test
+	void deve_lancar_excecao_com_mensagem_quando_objeto_for_nulo() {
+	    IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class,() -> isNotNull(null, "nome"));
+	    assertThat(excecao.getMessage(), containsString("nome"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_texto_for_nulo() {
+	    assertThrows(IllegalArgumentException.class,() -> isNotBlank(null, "nome"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_integer_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> isNonNegative((Integer) null, "numero"));
+	}
+	
+	@Test
+	void nao_deve_lancar_excecao_quando_lista_tiver_elementos() {
+	    assertDoesNotThrow(() -> isNotEmpty(java.util.List.of("A", "B"), "nomes"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_lista_for_vazia() {
+	    assertThrows(IllegalArgumentException.class, () -> isNotEmpty(java.util.Collections.emptyList(), "nomes"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_lista_for_nula() {
+	    assertThrows(IllegalArgumentException.class, () -> isNotEmpty(null, "nomes"));
+	}
+	
+	@Test
+	void nao_deve_lancar_excecao_quando_texto_tiver_tamanho_minimo() {
+	    assertDoesNotThrow(() -> hasValidLength("AB", 2, 100, "nome"));
+	}
+
+	@Test
+	void nao_deve_lancar_excecao_quando_texto_tiver_tamanho_maximo() {
+	    assertDoesNotThrow(() -> hasValidLength("A".repeat(100), 2, 100, "nome"));
+	}
+
+	@Test
+	void nao_deve_lancar_excecao_quando_integer_for_positivo_na_validacao_nao_negativa() {
+	    assertDoesNotThrow(() -> isNonNegative(10, "numero"));
 	}
 
 }

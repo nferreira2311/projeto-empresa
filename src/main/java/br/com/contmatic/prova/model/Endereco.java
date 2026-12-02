@@ -8,6 +8,15 @@ import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 
 public class Endereco extends Auditoria {
 
+    private static final String CAMPO_LOGRADOURO = "logradouro";
+	
+	private static final String CAMPO_BAIRRO = "bairro";
+	
+	private static final String CAMPO_CIDADE = "cidade";
+	
+	private static final String CAMPO_ESTADO = "estado";
+	
+	private static final String CAMPO_CEP = "cep";
 	
 	private String logradouro;
 	
@@ -23,15 +32,15 @@ public class Endereco extends Auditoria {
 	
 	private String cep;
 	
-
+	
 	
 	public String getLogradouro() {
 		return logradouro;
 	}
 	public void setLogradouro(String logradouro) {
-		isNotNull(logradouro, "logradouro");
-		isNotBlank(logradouro, "logradouro");
-		hasValidLength(logradouro, TAMANHO_LOGRADOURO_MINIMO, TAMANHO_LOGRADOURO_MAXIMO, "logradouro");
+		isNotNull(logradouro, CAMPO_LOGRADOURO);
+		isNotBlank(logradouro, CAMPO_LOGRADOURO);
+		hasValidLength(logradouro, TAMANHO_LOGRADOURO_MINIMO, TAMANHO_LOGRADOURO_MAXIMO, CAMPO_LOGRADOURO);
 		this.logradouro = logradouro;
 	}
 	
@@ -41,6 +50,7 @@ public class Endereco extends Auditoria {
 	}
 	public void setNumero(Integer numero) {
 		isPositive(numero, "numero");
+		isNotNull(numero, "numero");
 		this.numero = numero;
 	}
 	
@@ -58,9 +68,9 @@ public class Endereco extends Auditoria {
 		return  bairro;
 	}
 	public void setBairro(String bairro) {
-		isNotNull(bairro, "bairro");
-		isNotBlank(bairro, "bairro");
-		hasValidLength(bairro, TAMANHO_BAIRRO_MINIMO, TAMANHO_BAIRRO_MAXIMO, "bairro");
+		isNotNull(bairro, CAMPO_BAIRRO);
+		isNotBlank(bairro, CAMPO_BAIRRO);
+		hasValidLength(bairro, TAMANHO_BAIRRO_MINIMO, TAMANHO_BAIRRO_MAXIMO, CAMPO_BAIRRO);
 		this.bairro = bairro;
 	}
 	
@@ -69,9 +79,9 @@ public class Endereco extends Auditoria {
 		return cidade;
 	}
 	public void setCidade(String cidade) {
-		isNotNull(cidade, "cidade");
-		isNotBlank(cidade, "cidade");
-		hasValidLength(cidade, TAMANHO_CIDADE_MINIMO, TAMANHO_CIDADE_MAXIMO, "cidade");
+		isNotNull(cidade, CAMPO_CIDADE);
+		isNotBlank(cidade, CAMPO_CIDADE);
+		hasValidLength(cidade, TAMANHO_CIDADE_MINIMO, TAMANHO_CIDADE_MAXIMO, CAMPO_CIDADE);
 		this.cidade = cidade;
 	}
 	
@@ -80,9 +90,9 @@ public class Endereco extends Auditoria {
 		return estado;
 	}
 	public void setEstado(String estado) {
-		isNotNull(estado, "estado");
-		isNotBlank(estado, "estado");
-		isRegexValid(estado.toUpperCase(Locale.ROOT), SIGLAS_ESTADOS_VALIDAS, "estado");
+		isNotNull(estado, CAMPO_ESTADO);
+		isNotBlank(estado, CAMPO_ESTADO);
+		isRegexValid(estado.toUpperCase(Locale.ROOT), SIGLAS_ESTADOS_VALIDAS, CAMPO_ESTADO);
 		this.estado = estado;
 	}
 	
@@ -91,9 +101,9 @@ public class Endereco extends Auditoria {
 		return cep;
 	}
 	public void setCep(String cep) {
-		isNotNull(cep, "cep");
-		isNotBlank(cep, "cep");
-		isRegexValid(cep, FORMATO_CEP, "cep");
+		isNotNull(cep, CAMPO_CEP);
+		isNotBlank(cep, CAMPO_CEP);
+		isRegexValid(cep, FORMATO_CEP, CAMPO_CEP);
 		this.cep = cep;
 	}
 	

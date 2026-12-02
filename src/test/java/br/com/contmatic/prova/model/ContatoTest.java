@@ -88,8 +88,8 @@ public class ContatoTest {
 
 	@Test
 	void deve_retornar_cargo() {
-	    contato.setCargo("Analista");
-	    assertThat(contato.getCargo(), is("Analista"));
+	    contato.setCargo("Estagiário");
+	    assertThat(contato.getCargo(), is("Estagiário"));
 	}
 
 	@Test
@@ -147,10 +147,73 @@ public class ContatoTest {
 	}
 	
 	@Test
-	void deve_aceitar_lista_de_telefones_vazia() {
-	    List<Telefone> telefones = new ArrayList<>();
-	    contato.setTelefones(telefones);
-	    assertThat(contato.getTelefones(), is(telefones));
+	void deve_lancar_excecao_quando_nome_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setNome(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_nome_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setNome("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_nome_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setNome("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_nome_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setNome("A".repeat(101)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_email_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setEmail(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_email_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setEmail("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_email_tiver_menos_de_cinco_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setEmail("abc"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_email_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setEmail("a".repeat(95) + "@bb.co"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_email_tiver_formato_invalido() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setEmail("email-invalido"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_lista_de_telefones_for_vazia() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setTelefones(List.of()));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_cargo_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setCargo(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cargo_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setCargo("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cargo_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setCargo("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cargo_ultrapassar_cinquenta_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> contato.setCargo("A".repeat(51)));
 	}
 
 }

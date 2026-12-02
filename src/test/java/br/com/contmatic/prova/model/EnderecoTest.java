@@ -5,6 +5,8 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.containsString;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -172,6 +174,116 @@ public class EnderecoTest {
 	    endereco2.setLogradouro("Avenida Brasil");
 
 	    assertThat(endereco1.equals(endereco2), is(false));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_logradouro_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setLogradouro(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_logradouro_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setLogradouro("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_logradouro_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setLogradouro("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_logradouro_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setLogradouro("A".repeat(101)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_numero_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setNumero(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_numero_for_zero() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setNumero(0));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_numero_for_negativo() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setNumero(-1));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_complemento_ultrapassar_cinquenta_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setComplemento("A".repeat(51)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_bairro_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setBairro(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_bairro_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setBairro("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_bairro_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setBairro("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_bairro_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setBairro("A".repeat(101)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_cidade_for_nula() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCidade(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cidade_for_vazia() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCidade("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cidade_tiver_menos_de_dois_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCidade("A"));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cidade_ultrapassar_cem_caracteres() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCidade("A".repeat(101)));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_estado_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setEstado(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_estado_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setEstado("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_estado_tiver_sigla_invalida() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setEstado("XX"));
+	}
+	
+	@Test
+	void deve_lancar_excecao_quando_cep_for_nulo() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCep(null));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cep_for_vazio() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCep("   "));
+	}
+
+	@Test
+	void deve_lancar_excecao_quando_cep_tiver_formato_invalido() {
+	    assertThrows(IllegalArgumentException.class, () -> endereco.setCep("0645A-000"));
 	}
 
 }

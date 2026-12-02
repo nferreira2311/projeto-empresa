@@ -130,5 +130,10 @@ public class CnpjUtilTest {
 	void deve_lancar_excecao_quando_cnpj_limpo_tiver_quantidade_incorreta_de_digitos() {
 	    assertThrows(IllegalArgumentException.class, () -> validateCnpj("123456789012"));
 	}
+	
+	@Test
+	void deve_validar_cnpj_quando_resto_do_primeiro_digito_verificador_for_zero() {
+	    assertDoesNotThrow(() -> validateCnpj("86867903932700"));
+	}
 
 }
