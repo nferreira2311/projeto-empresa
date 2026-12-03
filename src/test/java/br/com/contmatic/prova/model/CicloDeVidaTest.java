@@ -12,27 +12,27 @@ import static org.hamcrest.Matchers.is;
 public class CicloDeVidaTest {
 
 	@BeforeAll
-	public static void antesDeTodos() {
+	static void antesDeTodos() {
 	    System.out.println("Antes de todos os testes");
 	}
 
 	@BeforeEach
-	public void antesDeCadaTeste() {
+	void antesDeCadaTeste() {
 	    System.out.println("Antes de cada teste");
 	}
 
 	@AfterEach
-	public void depoisDeCadaTeste() {
+	void depoisDeCadaTeste() {
 	    System.out.println("Depois de cada teste");
 	}
 
 	@AfterAll
-	public static void depoisDeTodos() {
+	static void depoisDeTodos() {
 	    System.out.println("Depois de todos os testes");
 	}
 	
 	@Test
-	public void deve_executar_teste_de_ciclo_de_vida() {
+	void deve_executar_teste_de_ciclo_de_vida() {
 	    assertThat(true, is(true));
 	}
 

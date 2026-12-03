@@ -3,29 +3,26 @@ package br.com.contmatic.prova.model;
 import java.util.Objects;
 import java.util.List;
 
-import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.CAMPO_NOME;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.CAMPO_EMAIL;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.CAMPO_CARGO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.CAMPO_TELEFONES;
+
+import static br.com.contmatic.prova.constantes.ContatoConstantes.TAMANHO_NOME_MINIMO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.TAMANHO_NOME_MAXIMO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.TAMANHO_EMAIL_MINIMO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.TAMANHO_EMAIL_MAXIMO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.TAMANHO_CARGO_MINIMO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.TAMANHO_CARGO_MAXIMO;
+import static br.com.contmatic.prova.constantes.ContatoConstantes.FORMATO_EMAIL;
+
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotNull;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotBlank;
+import static br.com.contmatic.prova.util.ValidacaoUtil.hasValidLength;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isRegexValid;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotEmpty;
 
 public class Contato extends Auditoria {
-	
-	private static final int TAMANHO_NOME_MINIMO = 2;
-	
-	private static final int TAMANHO_NOME_MAXIMO = 100;
-
-	private static final int TAMANHO_EMAIL_MINIMO = 6;
-	
-	private static final int TAMANHO_EMAIL_MAXIMO = 100;
-
-	private static final String FORMATO_EMAIL = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
-
-	private static final int TAMANHO_CARGO_MINIMO = 2;
-	
-	private static final int TAMANHO_CARGO_MAXIMO = 50;
-	
-	private static final String CAMPO_NOME = "nome";
-	
-	private static final String CAMPO_EMAIL = "email";
-	
-	private static final String CAMPO_CARGO = "cargo";
 
 	private String nome;
 	
@@ -34,7 +31,6 @@ public class Contato extends Auditoria {
 	private List<Telefone> telefones;
 	
 	private String cargo;
-	
 	
 	
 	public String getNome() {
@@ -65,8 +61,8 @@ public class Contato extends Auditoria {
 	}
 	
 	public void setTelefones(List<Telefone> telefones) { 
-	    isNotNull(telefones, "telefones");
-	    isNotEmpty(telefones, "telefones");
+	    isNotNull(telefones, CAMPO_TELEFONES);
+	    isNotEmpty(telefones, CAMPO_TELEFONES);
 	    this.telefones = telefones;
 	}
 	
@@ -105,14 +101,12 @@ public class Contato extends Auditoria {
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
-		
 		builder.append("Contato: [");
 		builder.append("Nome: ").append(nome);
 		builder.append(", Email: ").append(email);
 		builder.append(", Telefones: ").append(telefones);
 		builder.append(", Cargo: ").append(cargo);
 		builder.append("]");
-		
 		return builder.toString();
 	}
 

@@ -3,7 +3,12 @@ package br.com.contmatic.prova.model;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.CAMPO_USUARIO_CRIACAO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.CAMPO_DATA_HORA_CRIACAO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.CAMPO_IP_CRIACAO;
+
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotNull;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotBlank;
 
 public abstract class Auditoria {
 
@@ -26,8 +31,8 @@ public abstract class Auditoria {
 	}
 	
 	public void setUsuarioCriacao(String usuarioCriacao) {
-		isNotNull(usuarioCriacao, "usuarioCriacao");
-		isNotBlank(usuarioCriacao, "usuarioCriacao");
+		isNotNull(usuarioCriacao, CAMPO_USUARIO_CRIACAO);
+		isNotBlank(usuarioCriacao, CAMPO_USUARIO_CRIACAO);
 		this.usuarioCriacao = usuarioCriacao;
 	}
 	
@@ -46,7 +51,7 @@ public abstract class Auditoria {
 	}
 	
 	public void setDataHoraCriacao(LocalDateTime dataHoraCriacao) {
-		isNotNull(dataHoraCriacao, "dataHoraCriacao");
+		isNotNull(dataHoraCriacao, CAMPO_DATA_HORA_CRIACAO);
 		this.dataHoraCriacao = dataHoraCriacao;
 	}
 	
@@ -65,8 +70,8 @@ public abstract class Auditoria {
 	}
 	
 	public void setIpCriacao(String ipCriacao) {
-		isNotNull(ipCriacao, "ipCriacao");
-		isNotBlank(ipCriacao, "ipCriacao");
+		isNotNull(ipCriacao, CAMPO_IP_CRIACAO);
+		isNotBlank(ipCriacao, CAMPO_IP_CRIACAO);
 		this.ipCriacao = ipCriacao;
 	}
 	
@@ -104,7 +109,6 @@ public abstract class Auditoria {
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
-		
 		builder.append("Auditoria: [");
 		builder.append("Usuário de criação: ").append(usuarioCriacao);
 		builder.append(", Usuário de alteração: ").append(usuarioAlteracao);
@@ -113,7 +117,6 @@ public abstract class Auditoria {
 		builder.append(", IP de criação: ").append(ipCriacao);
 		builder.append(", IP de alteração: ").append(ipAlteracao);
 		builder.append("]");
-		
 		return builder.toString();
 	}
 

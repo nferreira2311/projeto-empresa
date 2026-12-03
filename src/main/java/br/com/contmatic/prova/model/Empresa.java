@@ -5,23 +5,23 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotNull;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotBlank;
+import static br.com.contmatic.prova.util.ValidacaoUtil.hasValidLength;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isPositive;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotEmpty;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isDateToday;
+
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.CAMPO_NOME_FANTASIA;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.CAMPO_RAZAO_SOCIAL;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.TAMANHO_NOME_FANTASIA_MAXIMO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.TAMANHO_NOME_FANTASIA_MINIMO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.TAMANHO_RAZAO_SOCIAL_MAXIMO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.TAMANHO_RAZAO_SOCIAL_MINIMO;
 
 import static br.com.contmatic.prova.util.CnpjUtil.validateCnpj;
 
 public class Empresa extends Auditoria { 
-
-	private static final int TAMANHO_RAZAO_SOCIAL_MINIMO = 2;
-	
-	private static final int TAMANHO_RAZAO_SOCIAL_MAXIMO = 100;
-
-	private static final int TAMANHO_NOME_FANTASIA_MINIMO = 2;
-	
-	private static final int TAMANHO_NOME_FANTASIA_MAXIMO = 100;
-	
-	private static final String CAMPO_RAZAO_SOCIAL = "razaoSocial";
-	
-	private static final String CAMPO_NOME_FANTASIA = "nomeFantasia";
 	
 	private String cnpj;
 	
@@ -39,7 +39,6 @@ public class Empresa extends Auditoria {
 	
 	
 	public Empresa() { 
-
 	}
 	
 	public Empresa(String cnpj) { 
@@ -56,9 +55,9 @@ public class Empresa extends Auditoria {
 	}
 	
 	public void setCnpj(String cnpj) { 
-		validateCnpj(cnpj);
 		isNotNull(cnpj, "cnpj");
 		isNotBlank(cnpj, "cnpj");
+		validateCnpj(cnpj);
 		this.cnpj = cnpj;
 	}
 	
@@ -90,6 +89,7 @@ public class Empresa extends Auditoria {
 	
 	public void setDataAbertura(LocalDate dataAbertura) {
 		isNotNull(dataAbertura, "dataAbertura");
+		isDateToday(dataAbertura, "dataAbertura");
 		this.dataAbertura = dataAbertura;
 	}
 	
@@ -144,7 +144,6 @@ public class Empresa extends Auditoria {
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
-		
 		builder.append("Empresa: [");
 		builder.append("Cnpj: ").append(cnpj);
 		builder.append(", Razão Social: ").append(razaoSocial);
@@ -153,8 +152,7 @@ public class Empresa extends Auditoria {
 		builder.append(", Capital Social: ").append(capitalSocial);
 		builder.append(", Ativa: ").append(ativa);
 		builder.append(", Contatos: ").append(contatos);
-		builder.append("]");
-				
+		builder.append("]");	
 		return builder.toString();
 	}
 

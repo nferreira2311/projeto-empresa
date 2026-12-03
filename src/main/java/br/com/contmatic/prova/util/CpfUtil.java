@@ -2,7 +2,6 @@ package br.com.contmatic.prova.util;
 
 import static br.com.contmatic.prova.util.ValidacaoUtil.*;
 
-
 public final class CpfUtil {
 	
 	 private static final int TAMANHO_CPF = 11;
@@ -35,7 +34,7 @@ public final class CpfUtil {
 
 	 private static final String FORMATO_DIGITOS_IGUAIS = "(\\d)\\1{10}";
 	    
-	 private static final String FORMATO_CARACTERES_NAO_NUMERICOS = "[^0-9]";
+	 private static final String FORMATO_CARACTERES_NAO_NUMERICOS = "[\\D]";
 
 	 private static final String MENSAGEM_CPF_INVALIDO =  "O CPF informado é inválido. Digite um CPF válido!";
 
@@ -92,7 +91,6 @@ public final class CpfUtil {
 		int quantidadeDigitosBase = QUANTIDADE_DIGITOS_BASE_CPF;
 		String cpfBase = cpf.substring(INDICE_INICIAL, quantidadeDigitosBase);
 		int primeiroDigitoCalculado = calculateFirstDigit(cpfBase);
-		
 		int primeiroDigitoInformado = Character.getNumericValue(cpf.charAt(quantidadeDigitosBase));
 	    return primeiroDigitoCalculado == primeiroDigitoInformado;
 	}
@@ -100,23 +98,18 @@ public final class CpfUtil {
 	private static boolean secondDigitMatches(String cpf) {
 	    int quantidadeDigitosBase = QUANTIDADE_DIGITOS_ANTES_SEGUNDO_VERIFICADOR;
 	    String cpfBase = cpf.substring(INDICE_INICIAL, quantidadeDigitosBase);
-
 	    int segundoDigitoCalculado = calculateSecondDigit(cpfBase);
-
 	    int segundoDigitoInformado = Character.getNumericValue(
 	            cpf.charAt(quantidadeDigitosBase));
-
 	    return segundoDigitoCalculado == segundoDigitoInformado;
 	}
 	
 	private static int calculateVerificationDigit(String cpf, int pesoInicial) {
 	    int soma = calcularSomaPonderada(cpf, pesoInicial);
 	    int resto = soma % DIVISOR_DIGITO_VERIFICADOR;
-
 	    if (resto <= RESTO_MAXIMO_DIGITO_ZERO) {
 	        return DIGITO_ZERO;
 	    }
-
 	    return DIVISOR_DIGITO_VERIFICADOR - resto;
 	}
 	

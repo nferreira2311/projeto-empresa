@@ -1,24 +1,20 @@
 package br.com.contmatic.prova.model;
 
-import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.CAMPO_DDD;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.CAMPO_NUMERO;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.TAMANHO_DDD;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.TAMANHO_NUMERO_MINIMO;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.TAMANHO_NUMERO_MAXIMO;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.FORMATO_DDD;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.FORMATO_NUMERO;
+
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotBlank;
+import static br.com.contmatic.prova.util.ValidacaoUtil.hasValidLength;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isRegexValid;
 
 import java.util.Objects;
 
 public class Telefone extends Auditoria {
-	
-	private static final int TAMANHO_DDD = 2;
-	
-	private static final int TAMANHO_NUMERO_MINIMO = 8;
-	
-	private static final int TAMANHO_NUMERO_MAXIMO = 9;
-
-	private static final String FORMATO_DDD = "\\d{2}";
-	
-	private static final String FORMATO_NUMERO = "\\d{8,9}";
-	
-	private static final String CAMPO_DDD = "ddd";
-	
-	private static final String CAMPO_NUMERO = "numero";
 
     private String ddd;
 
@@ -32,7 +28,6 @@ public class Telefone extends Auditoria {
         this.ddd = ddd;
         this.numero = numero;
     }
-    
     
     public String getDdd() {
         return ddd;

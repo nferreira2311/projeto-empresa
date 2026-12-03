@@ -3,20 +3,31 @@ package br.com.contmatic.prova.model;
 import java.util.Objects;
 import java.util.Locale;
 
-import static br.com.contmatic.prova.constantes.EnderecoConstantes.*;
-import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_LOGRADOURO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_NUMERO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_COMPLEMENTO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_BAIRRO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_CIDADE;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_ESTADO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.CAMPO_CEP;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_LOGRADOURO_MINIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_LOGRADOURO_MAXIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_COMPLEMENTO_MINIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_COMPLEMENTO_MAXIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_BAIRRO_MINIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_BAIRRO_MAXIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_CIDADE_MINIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.TAMANHO_CIDADE_MAXIMO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.SIGLAS_ESTADOS_VALIDAS;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.FORMATO_CEP;
+
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotNull;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isNotBlank;
+import static br.com.contmatic.prova.util.ValidacaoUtil.hasValidLength;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isPositive;
+import static br.com.contmatic.prova.util.ValidacaoUtil.isRegexValid;
 
 public class Endereco extends Auditoria {
-
-    private static final String CAMPO_LOGRADOURO = "logradouro";
-	
-	private static final String CAMPO_BAIRRO = "bairro";
-	
-	private static final String CAMPO_CIDADE = "cidade";
-	
-	private static final String CAMPO_ESTADO = "estado";
-	
-	private static final String CAMPO_CEP = "cep";
 	
 	private String logradouro;
 	
@@ -33,7 +44,6 @@ public class Endereco extends Auditoria {
 	private String cep;
 	
 	
-	
 	public String getLogradouro() {
 		return logradouro;
 	}
@@ -44,25 +54,22 @@ public class Endereco extends Auditoria {
 		this.logradouro = logradouro;
 	}
 	
-	
 	public Integer getNumero() {
 		return numero;
 	}
 	public void setNumero(Integer numero) {
-		isPositive(numero, "numero");
-		isNotNull(numero, "numero");
+		isPositive(numero, CAMPO_NUMERO);
+		isNotNull(numero, CAMPO_NUMERO);
 		this.numero = numero;
 	}
-	
 	
 	public String getComplemento() {
 		return complemento;
 	}
 	public void setComplemento(String complemento) {
-		hasValidLength(complemento, 0, TAMANHO_COMPLEMENTO_MAXIMO, "complemento");
+		hasValidLength(complemento, TAMANHO_COMPLEMENTO_MINIMO, TAMANHO_COMPLEMENTO_MAXIMO, CAMPO_COMPLEMENTO);
 		this.complemento = complemento;
 	}
-	
 	
 	public String getBairro() {
 		return  bairro;
@@ -74,7 +81,6 @@ public class Endereco extends Auditoria {
 		this.bairro = bairro;
 	}
 	
-	
 	public String getCidade() {
 		return cidade;
 	}
@@ -84,7 +90,6 @@ public class Endereco extends Auditoria {
 		hasValidLength(cidade, TAMANHO_CIDADE_MINIMO, TAMANHO_CIDADE_MAXIMO, CAMPO_CIDADE);
 		this.cidade = cidade;
 	}
-	
 	
 	public String getEstado() {
 		return estado;
@@ -96,7 +101,6 @@ public class Endereco extends Auditoria {
 		this.estado = estado;
 	}
 	
-	
 	public String getCep() {
 		return cep;
 	}
@@ -106,7 +110,6 @@ public class Endereco extends Auditoria {
 		isRegexValid(cep, FORMATO_CEP, CAMPO_CEP);
 		this.cep = cep;
 	}
-	
 	
 	@Override
 	public boolean equals(Object obj) {
@@ -122,17 +125,14 @@ public class Endereco extends Auditoria {
 				Objects.equals(logradouro, outroEndereco.logradouro);
 	}
 
-	
 	@Override
 	public int hashCode() {
 		return Objects.hash(cep, numero, logradouro);
 	}
 
-	
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
-		
 		builder.append("Endereço: [");
 		builder.append("Logradouro: ").append(logradouro);
 		builder.append(", Número: ").append(numero);
@@ -142,7 +142,6 @@ public class Endereco extends Auditoria {
 		builder.append(", Estado: ").append(estado);
 		builder.append(", Cep: ").append(cep);
 		builder.append("]");
-		
 		return builder.toString();
 	}
 

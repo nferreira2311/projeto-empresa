@@ -1,8 +1,11 @@
 package br.com.contmatic.prova.util;
 
 import static br.com.contmatic.prova.util.ValidacaoUtil.*;
+import static java.lang.Character.getNumericValue;
 
 public final class CnpjUtil {
+
+	 private static final String CARACTERE_VAZIO = "";
 
 	 private static final int[] PESOS_PRIMEIRO_DIGITO = {5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 
@@ -30,10 +33,9 @@ public final class CnpjUtil {
 
 	 private static final String FORMATO_DIGITOS_IGUAIS = "(\\d)\\1{13}";
 
-	 private static final String FORMATO_CARACTERES_NAO_NUMERICOS = "[^0-9]";
+	 private static final String FORMATO_CARACTERES_NAO_NUMERICOS = "[\\D]"; 
 
 	 private static final String MENSAGEM_CNPJ_INVALIDO = "O CNPJ informado é inválido. Digite um CNPJ válido!";
-
 	
 	private CnpjUtil() {
 	}
@@ -56,13 +58,13 @@ public final class CnpjUtil {
 	private static boolean checkVerificationDigits(String cnpj) {
 	    int primeiroDigito = calculateFirstDigit(cnpj.substring(INDICE_INICIAL, QUANTIDADE_DIGITOS_BASE_CNPJ));
 	    int segundoDigito = calculateSecondDigit(cnpj.substring(INDICE_INICIAL, QUANTIDADE_DIGITOS_COM_PRIMEIRO_VERIFICADOR));
-	    int primeiroDigitoInformado = Character.getNumericValue(cnpj.charAt(INDICE_PRIMEIRO_DIGITO_VERIFICADOR));
-	    int segundoDigitoInformado = Character.getNumericValue(cnpj.charAt(INDICE_SEGUNDO_DIGITO_VERIFICADOR));
+	    int primeiroDigitoInformado = getNumericValue(cnpj.charAt(INDICE_PRIMEIRO_DIGITO_VERIFICADOR));
+	    int segundoDigitoInformado = getNumericValue(cnpj.charAt(INDICE_SEGUNDO_DIGITO_VERIFICADOR));
 	    return primeiroDigito == primeiroDigitoInformado && segundoDigito == segundoDigitoInformado;
 	}
 	
 	private static String removeFormatting(String cnpj) {
-		return cnpj.replaceAll(FORMATO_CARACTERES_NAO_NUMERICOS, ""); 
+		return cnpj.replaceAll(FORMATO_CARACTERES_NAO_NUMERICOS, CARACTERE_VAZIO);
 	}
 	
 	private static boolean hasValidFormat(String cnpj) {
@@ -84,7 +86,7 @@ public final class CnpjUtil {
 	private static int calculateVerificationDigit(String cnpj, int[] pesos) {
 	    int soma = VALOR_INICIAL_SOMA;
 	    for (int indice = INDICE_INICIAL; indice < pesos.length; indice++) {
-	        int numero = Character.getNumericValue(cnpj.charAt(indice));
+	        int numero = getNumericValue(cnpj.charAt(indice));
 	        soma = soma + (numero * pesos[indice]);
 	    }
 	    int resto = soma % DIVISOR_DIGITO_VERIFICADOR;
