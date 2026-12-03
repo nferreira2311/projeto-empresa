@@ -197,15 +197,14 @@ public class EnderecoTest {
 
     @Test
     void deve_retornar_true_quando_enderecos_possuirem_mesmos_dados() {
-        Endereco endereco1 = new Endereco();
-        endereco1.setCep("06454-000");
-        endereco1.setNumero(150);
-        endereco1.setLogradouro("Avenida Ferreira");
+        endereco.setCep("06454-000");
+        endereco.setNumero(150);
+        endereco.setLogradouro("Avenida Ferreira");
         Endereco endereco2 = new Endereco();
         endereco2.setCep("06454-000");
         endereco2.setNumero(150);
         endereco2.setLogradouro("Avenida Ferreira");
-        assertThat(endereco1.equals(endereco2), is(true));
+        assertThat(endereco.equals(endereco2), is(true));
     }
 
     @Test 
